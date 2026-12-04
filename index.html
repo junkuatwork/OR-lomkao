@@ -111,8 +111,12 @@ h3{color:var(--c2);margin:1.1em 0 .4em;font-size:1.06rem}
 
 /* รายงาน */
 .report-card{display:flex;flex-direction:column}
+a.report-card{text-decoration:none;color:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+a.report-card:hover{transform:translateY(-2px);border-color:#9fd0dd;box-shadow:0 8px 22px rgba(16,52,63,.1)}
+a.report-card:hover .go{color:var(--c2)}
 .report-card b{color:var(--c2)}
 .report-card p{margin:.3em 0;font-size:.9rem;color:var(--mut)}
+.report-card .go{margin-top:auto;padding-top:8px;font-size:.85rem;font-weight:600;color:var(--c1)}
 .report-card .tag{align-self:flex-start;margin-top:auto}
 .admin-note{border-style:dashed;background:#fbfdfe}
 
@@ -382,41 +386,42 @@ footer span{opacity:.92}
         <h2>รายงานผลการทำงาน</h2>
         <div class="card">
           <p>ระบบรายงานสำหรับบุคลากรและผู้บริหารหน่วยงาน ใช้ชื่อผู้ใช้และรหัสผ่านที่ผู้ดูแลระบบกำหนด (แยกจากระบบดาวน์โหลดเอกสาร)</p>
+          <p>คลิกที่รายงานที่ต้องการ ระบบจะพาไปหน้าเข้าสู่ระบบก่อน แล้วเปิดรายงานหน้านั้นโดยตรง</p>
           <p class="note">ข้อมูลรายงานเป็นข้อมูลภายใน ห้ามเผยแพร่ต่อสาธารณะ — ระบบนี้ไม่มีชื่อหรือ HN ผู้ป่วย</p>
           <a class="btn reportLink" target="_top">เข้าสู่ระบบรายงาน</a>
         </div>
 
         <div class="grid">
-          <div class="card report-card">
+          <a class="card report-card" data-page="dashor">
             <b>Dashboard OR</b>
             <p>ภาพรวมเคสผ่าตัด ในเวลา/นอกเวลา และวิธีการดมยา</p>
-            <span class="tag">ข้อมูลภายใน</span>
-          </div>
-          <div class="card report-card">
+            <span class="go">เปิดรายงาน →</span>
+          </a>
+          <a class="card report-card" data-page="dashstaff">
             <b>Dashboard Hospital Staff</b>
             <p>ภาพรวมกำลังคนและผลงานของหน่วยงาน</p>
-            <span class="tag">ข้อมูลภายใน</span>
-          </div>
-          <div class="card report-card">
+            <span class="go">เปิดรายงาน →</span>
+          </a>
+          <a class="card report-card" data-page="ops">
             <b>Operations</b>
             <p>สรุปหัตถการ แยกหมวด Major/Minor Gyne และ Surgery</p>
-            <span class="tag">ข้อมูลภายใน</span>
-          </div>
-          <div class="card report-card">
+            <span class="go">เปิดรายงาน →</span>
+          </a>
+          <a class="card report-card" data-page="anes">
             <b>Anesthesia</b>
             <p>สรุปข้อมูลการระงับความรู้สึก</p>
-            <span class="tag">ข้อมูลภายใน</span>
-          </div>
-          <div class="card report-card">
+            <span class="go">เปิดรายงาน →</span>
+          </a>
+          <a class="card report-card" data-page="report">
             <b>Productivity &amp; Staff</b>
             <p>จำนวนเจ้าหน้าที่, สรุปยอดผู้ป่วยรายเดือน, HPPD, NHPPD</p>
-            <span class="tag">ข้อมูลภายใน</span>
-          </div>
-          <div class="card report-card">
+            <span class="go">เปิดรายงาน →</span>
+          </a>
+          <a class="card report-card" data-page="temp">
             <b>Temperature</b>
             <p>ตู้เย็นยา, ตู้ทำอุณหภูมิน้ำเกลือ, ห้องเก็บอุปกรณ์ปราศจากเชื้อ</p>
-            <span class="tag">ข้อมูลภายใน</span>
-          </div>
+            <span class="go">เปิดรายงาน →</span>
+          </a>
         </div>
 
         <div class="card">
@@ -521,8 +526,14 @@ each('.staffLink',function(a){a.href=SITE.staffUrl});
 var tl=$('#telLink');tl.textContent=SITE.phone;tl.href='tel:'+SITE.tel;
 $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SITE.hospital+' '+SITE.address);
 
-// ลิงก์ระบบรายงาน
+// ลิงก์ระบบรายงาน (คลิกการ์ดแล้วไปหน้านั้นโดยตรงหลังล็อกอิน)
+function reportPageUrl(page){
+  var u=SITE.reportUrl;
+  if(!u)return '#';
+  return u+(u.indexOf('?')<0?'?':'&')+'page='+encodeURIComponent(page);
+}
 each('.reportLink',function(a){a.href=SITE.reportUrl});
+each('.report-card',function(a){a.href=reportPageUrl(a.dataset.page)});
 
 // หน้าเปิด
 function enterSite(){

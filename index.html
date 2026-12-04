@@ -7,233 +7,434 @@
 <meta name="theme-color" content="#155e75">
 <title>งานห้องผ่าตัดและวิสัญญี</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@200;300;400;500;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--c1:#0e7490;--c2:#155e75;--bg:#f3f8fa;--ink:#1f2933;--mut:#5b6b78;--card:#fff;--line:#d9e4ea}
+:root{--c1:#0e7490;--c2:#155e75;--bg:#f3f8fa;--ink:#1f2933;--mut:#5b6b78;--card:#fff;--line:#d9e4ea;--side:#0d3540;--side2:#092730}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:'Sarabun',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-header{background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;padding:18px 16px}
-.brand{max-width:960px;margin:auto;display:flex;gap:14px;align-items:center}
-.logo{flex:none;display:flex;align-items:center;justify-content:center}
-.logo img{height:72px;width:auto;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
-.brand h1{margin:0;font-size:1.2rem;line-height:1.3}
-.brand p{margin:0;font-size:.95rem;opacity:.9}
-nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.tabs{max-width:960px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
-.tabs button{border:0;background:none;font:inherit;padding:8px 14px;border-radius:20px;color:var(--mut);cursor:pointer;white-space:nowrap}
-.tabs button.on{background:var(--c1);color:#fff;font-weight:600}
-main{max-width:960px;margin:auto;padding:18px 14px 40px}
-.page{display:none}.page.on{display:block}
-h2{color:var(--c2);margin:.2em 0 .6em;font-size:1.35rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-.hero h2{font-size:1.6rem;margin:0 0 4px}
+body.locked{overflow:hidden}
+button{font:inherit}
+a{color:var(--c1)}
+
+/* ---------- หน้าเปิด (Welcome) ---------- */
+.welcome{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;
+  font-family:'Prompt','Sarabun',sans-serif;
+  background:radial-gradient(circle at 18% 18%,#17849c 0%,#0b3542 48%,#071e26 100%);
+  transition:opacity .55s ease,visibility .55s ease}
+.welcome.gone{opacity:0;visibility:hidden}
+.welcome-wrap{display:flex;flex-direction:column;align-items:center;width:min(720px,100%)}
+.welcome-card{position:relative;width:100%;padding:clamp(30px,6vw,62px) clamp(22px,5vw,54px);
+  text-align:center;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:28px;
+  background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  box-shadow:0 34px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  animation:cardIn .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.hello{font-family:inherit;font-size:clamp(2.9rem,10vw,5.4rem);line-height:1.05;font-weight:200;letter-spacing:.01em;
+  margin:0 0 10px;background:linear-gradient(95deg,#ffffff 10%,#bdf0fb 55%,#ffffff 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:helloIn 1.1s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes helloIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.welcome-card h1{font-size:clamp(1.35rem,4.4vw,2rem);margin:0 0 6px;line-height:1.35;font-weight:600;letter-spacing:.01em;
+  animation:fadeUp .8s .3s both}
+.welcome-card p{margin:0;font-size:clamp(.95rem,2.6vw,1.12rem);color:#d6edf3;animation:fadeUp .8s .42s both}
+.welcome-card .province{font-size:.95rem;color:#a9d5df;margin-top:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.enter-btn{margin-top:clamp(20px,4vw,30px);border:0;cursor:pointer;padding:13px 38px;border-radius:999px;
+  font-size:1rem;font-weight:600;color:#0b3542;background:#fff;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);transition:transform .2s ease,box-shadow .2s ease;
+  animation:fadeUp .8s .55s both}
+.enter-btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,.34)}
+.enter-btn:active{transform:translateY(0)}
+.welcome-hint{margin-top:12px;font-size:.8rem;color:#9fc7d1;animation:fadeUp .8s .65s both}
+
+/* ---------- โครงหลักหลังเข้าเนื้อหา ---------- */
+.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;min-width:0;padding:22px 16px;display:flex;flex-direction:column;gap:16px;
+  color:#d9edf2;background:linear-gradient(180deg,var(--side),var(--side2));border-right:1px solid rgba(255,255,255,.06)}
+.side-brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.side-brand img{height:50px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
+.side-brand .brand-t{min-width:0}
+.side-brand b{display:block;font-size:.92rem;line-height:1.3;font-weight:600}
+.side-brand span{display:block;font-size:.74rem;line-height:1.35;color:#9fc4cd;margin-top:2px}
+#nav{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}
+#nav button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:none;
+  color:#cfe6ec;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:.94rem;transition:background .18s,color .18s}
+#nav button:hover{background:rgba(255,255,255,.08)}
+#nav button.on{background:#fff;color:var(--c2);font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.side-foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.1);font-size:.76rem;line-height:1.5;color:#9fc4cd}
+.main-wrap{min-width:0;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:28px 22px 46px}
+.page{display:none}
+.page.on{display:block;animation:pageIn .35s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+h2{color:var(--c2);margin:.15em 0 .65em;font-size:1.5rem;line-height:1.35}
+h3{color:var(--c2);margin:1.1em 0 .4em;font-size:1.06rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,52,63,.03)}
+.hero{background:linear-gradient(135deg,#ffffff,#eef8fb);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.hero h2{font-size:1.55rem;margin:0 0 4px}
 .slogan{color:var(--c1);font-weight:600;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
-.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;font:inherit;cursor:pointer;width:100%}
-.tile:hover{border-color:var(--c1)}
-.tile b{display:block;color:var(--c2)}
-.tile span{font-size:.9rem;color:var(--mut)}
-.tile.staff{background:var(--c2);border-color:var(--c2)}
-.tile.staff b,.tile.staff span{color:#fff}
+.note{background:#eef7fa;border-left:3px solid var(--c1);border-radius:8px;padding:9px 13px;font-size:.9rem;color:var(--mut)}
+.btn{display:inline-block;background:var(--c1);color:#fff;text-decoration:none;border:0;border-radius:9px;padding:9px 16px;margin-top:6px;cursor:pointer;font-size:.95rem;transition:background .18s,transform .18s}
+.btn:hover{background:var(--c2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--c2);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
 .news-date{font-size:.85rem;color:var(--mut)}
-.note{background:#eef7fa;border-left:3px solid var(--c1);border-radius:8px;padding:8px 12px;font-size:.9rem;color:var(--mut)}
-.btn{display:inline-block;background:var(--c1);color:#fff;text-decoration:none;border-radius:8px;padding:8px 14px;margin-top:6px}
-footer{background:#10343f;color:#d7e6eb;padding:18px 16px;font-size:.92rem}
-footer div{max-width:960px;margin:auto}
-ul{padding-left:20px;margin:.3em 0}
-@media (max-width:420px){.logo img{height:58px}}
+.tag{display:inline-block;font-size:.72rem;color:var(--c2);background:#e6f4f8;border-radius:999px;padding:2px 9px;margin-top:8px}
+.list-clean{padding-left:20px;margin:.35em 0}
+.list-clean li{margin:3px 0}
+
+/* แผนผังองค์กร */
+.org{display:flex;flex-direction:column;align-items:center;margin:18px 0 8px}
+.org .node{background:#eef8fb;border:1px solid #c8e2ea;border-radius:12px;padding:10px 16px;text-align:center;font-size:.9rem;line-height:1.4;min-width:170px}
+.org .node.head{background:var(--c2);color:#fff;border-color:var(--c2);font-weight:600}
+.org .node small{display:block;font-weight:400;font-size:.76rem;opacity:.82}
+.org .stem{width:2px;height:20px;background:#bcd9e2}
+.org .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;position:relative;padding-top:18px}
+.org .row:before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:#bcd9e2}
+.org .row .node{position:relative}
+.org .row .node:before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:#bcd9e2;transform:translateX(-50%)}
+
+/* สื่อ / หัตถการ */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--c2);border-radius:999px;padding:6px 13px;font-size:.86rem}
+.media-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 4px}
+.media-box{border:1.5px dashed #b9d6df;border-radius:12px;padding:18px 12px;text-align:center;background:#f8fcfd;color:var(--mut)}
+.media-box .ico{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.media-box b{display:block;color:var(--c2);font-size:.9rem}
+.media-box small{font-size:.78rem}
+
+/* รายงาน */
+.report-card{display:flex;flex-direction:column}
+.report-card b{color:var(--c2)}
+.report-card p{margin:.3em 0;font-size:.9rem;color:var(--mut)}
+.report-card .tag{align-self:flex-start;margin-top:auto}
+.admin-note{border-style:dashed;background:#fbfdfe}
+
+/* Footer */
+footer{background:#10343f;color:#d7e6eb;padding:18px 22px;font-size:.9rem}
+footer .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
+footer span{opacity:.92}
+
+/* มือถือ */
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:sticky;top:0;z-index:20;height:auto;width:100%;min-width:0;padding:12px 12px 10px;gap:9px;
+    border-right:0;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
+  .side-brand img{height:40px}
+  .side-brand b{font-size:.86rem}
+  .side-brand span{display:none}
+  #nav{flex-direction:row;overflow-x:auto;gap:5px;padding-bottom:2px;scrollbar-width:thin}
+  #nav button{width:auto;white-space:nowrap;padding:7px 12px;font-size:.86rem;border-radius:999px}
+  #nav button.on{box-shadow:none}
+  .side-foot{display:none}
+  main{padding:20px 14px 38px}
+  h2{font-size:1.32rem}
+  .welcome-card{border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
 </style>
 </head>
-<body>
-<header><div class="brand">
-  <div class="logo" title="ตราสัญลักษณ์โรงพยาบาลสมเด็จพระยุพราชหล่มเก่า">
-    <img src="logo.png" alt="ตราสัญลักษณ์โรงพยาบาลสมเด็จพระยุพราชหล่มเก่า">
+<body class="locked">
+
+<!-- ================= หน้าเปิด ================= -->
+<div class="welcome" id="welcome">
+  <div class="welcome-wrap">
+    <div class="welcome-card">
+      <div class="hello">ยินดีต้อนรับ</div>
+      <h1 data-b="unit"></h1>
+      <p data-b="hospital"></p>
+      <p class="province">จ.เพชรบูรณ์</p>
+    </div>
+    <button class="enter-btn" id="enterBtn" type="button">เข้าสู่เนื้อหา</button>
+    <div class="welcome-hint">กดปุ่ม “เข้าสู่เนื้อหา” เพื่อเริ่มใช้งาน</div>
   </div>
-  <div><h1 data-b="unit"></h1><p data-b="hospital"></p></div>
-</div></header>
+</div>
 
-<nav><div class="tabs" id="tabs"></div></nav>
+<!-- ================= โครงหลัก ================= -->
+<div class="app" id="app" hidden>
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img src="logo.png" alt="" onerror="this.style.display='none'">
+      <div class="brand-t">
+        <b data-b="unit"></b>
+        <span data-b="hospital"></span>
+      </div>
+    </div>
+    <nav id="nav" aria-label="เมนูหลัก"></nav>
+    <div class="side-foot">
+      <div data-b="address"></div>
+      <div>โทร. <span data-b="phone"></span></div>
+      <div>เวลาทำการ <span data-b="hours"></span></div>
+    </div>
+  </aside>
 
-<main>
-<!-- หน้าแรก -->
-<section class="page" id="home">
-  <div class="hero">
-    <h2><span data-b="unit"></span> <span data-b="hospital"></span></h2>
-    <p class="slogan">ปลอดภัย มาตรฐาน ใส่ใจทุกขั้นตอนการผ่าตัด</p>
-    <p>ยินดีต้อนรับสู่เว็บไซต์ <span data-b="unit"></span> <span data-b="hospital"></span> เราให้บริการผ่าตัดและการระงับความรู้สึกโดยทีมศัลยแพทย์ วิสัญญีแพทย์ และพยาบาลวิชาชีพ ด้วยความมุ่งมั่นให้ผู้ป่วยปลอดภัยในทุกขั้นตอน ตั้งแต่การเตรียมตัวก่อนผ่าตัดจนถึงการดูแลหลังผ่าตัด</p>
-    <p>ผู้รับบริการสามารถศึกษาคู่มือการเตรียมตัวและการปฏิบัติตัวได้จากเว็บไซต์นี้ และติดต่อสอบถามเจ้าหน้าที่ได้ตามช่องทางด้านล่าง</p>
+  <div class="main-wrap">
+    <main>
+
+      <!-- หน้าแรก -->
+      <section class="page" id="home">
+        <div class="hero">
+          <h2>ยินดีต้อนรับ</h2>
+          <p class="slogan">ปลอดภัย มาตรฐาน ใส่ใจทุกขั้นตอนการผ่าตัด</p>
+          <p>ยินดีต้อนรับสู่เว็บไซต์ <span data-b="unit"></span> <span data-b="hospital"></span> เราให้บริการผ่าตัดและการระงับความรู้สึกโดยทีมศัลยแพทย์ วิสัญญีแพทย์ และพยาบาลวิชาชีพ ด้วยความมุ่งมั่นให้ผู้ป่วยปลอดภัยในทุกขั้นตอน ตั้งแต่การเตรียมตัวก่อนผ่าตัดจนถึงการดูแลหลังผ่าตัด</p>
+          <p>ผู้รับบริการสามารถศึกษาคู่มือการเตรียมตัวและการปฏิบัติตัวได้จากเมนู <b>ศูนย์ความรู้</b> และติดต่อสอบถามเจ้าหน้าที่ได้ที่เมนู <b>ติดต่อเรา</b></p>
+        </div>
+
+        <h2>ข่าวและกิจกรรม</h2>
+        <div id="newsHome"></div>
+      </section>
+
+      <!-- เกี่ยวกับเรา -->
+      <section class="page" id="about">
+        <h2>เกี่ยวกับเรา</h2>
+
+        <div class="card">
+          <h3>วิสัยทัศน์</h3>
+          <p>เป็นหน่วยงานที่ให้บริการผ่าตัดและระงับความรู้สึกอย่างมีคุณภาพ ปลอดภัย ได้มาตรฐาน และเป็นที่ไว้วางใจของผู้รับบริการ</p>
+        </div>
+
+        <div class="card">
+          <h3>พันธกิจ</h3>
+          <ul class="list-clean">
+            <li>ให้บริการผ่าตัดและระงับความรู้สึกที่มีคุณภาพ ปลอดภัย ตามมาตรฐานวิชาชีพ</li>
+            <li>พัฒนาคุณภาพและความปลอดภัยของผู้ป่วยอย่างต่อเนื่อง</li>
+            <li>พัฒนาศักยภาพบุคลากรและนำเทคโนโลยีที่เหมาะสมมาใช้</li>
+            <li>สร้างความพึงพอใจและความไว้วางใจของผู้รับบริการและญาติ</li>
+            <li>บริหารจัดการทรัพยากรอย่างคุ้มค่า โปร่งใส และตรวจสอบได้</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>โครงสร้างองค์กรและผู้บริหาร</h3>
+          <p>หน่วยงานประกอบด้วยทีมสหสาขาวิชาชีพที่ทำงานร่วมกัน โดยมีโครงสร้างและตำแหน่งดังนี้</p>
+          <div class="org">
+            <div class="node head">หัวหน้าหน่วยงาน<small>ห้องผ่าตัดและวิสัญญี</small></div>
+            <div class="stem"></div>
+            <div class="row">
+              <div class="node">วิสัญญีแพทย์</div>
+              <div class="node">พยาบาลวิชาชีพ<small>ประจำห้องผ่าตัด</small></div>
+              <div class="node">พยาบาลวิสัญญี</div>
+              <div class="node">ผู้ช่วยเหลือคนไข้<small>และเจ้าหน้าที่สนับสนุน</small></div>
+            </div>
+          </div>
+          <p class="note">แผนผังนี้แสดงตำแหน่งและสายการบังคับบัญชาเบื้องต้น รายชื่อผู้บริหารและแผนผังฉบับสมบูรณ์สามารถสอบถามได้ที่หน่วยงาน</p>
+        </div>
+
+        <div class="card">
+          <h3>มาตรฐานและคุณภาพการบริการ</h3>
+          <p>หน่วยงานดำเนินงานโดยยึดมาตรฐานความปลอดภัยของผู้ป่วย (Patient Safety Goals) และพัฒนาคุณภาพอย่างต่อเนื่อง เช่น</p>
+          <ul class="list-clean">
+            <li>การระบุตัวผู้ป่วยและการทำ Time Out ก่อนเริ่มผ่าตัด</li>
+            <li>การป้องกันการติดเชื้อบริเวณแผลผ่าตัด</li>
+            <li>การบริหารยาและสารน้ำอย่างปลอดภัย</li>
+            <li>การเฝ้าระวังและดูแลผู้ป่วยระหว่างและหลังการระงับความรู้สึก</li>
+            <li>การบันทึกข้อมูลและทบทวนเหตุการณ์เพื่อป้องกันการเกิดซ้ำ</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- บริการ -->
+      <section class="page" id="services">
+        <h2>บริการ</h2>
+
+        <div class="card">
+          <h3>เวลาทำการ</h3>
+          <p><span data-b="hours"></span></p>
+        </div>
+
+        <div class="card">
+          <h3>ขอบเขตการให้บริการ</h3>
+          <ul class="list-clean">
+            <li>ผ่าตัดผู้ป่วยนอก ผู้ป่วยใน และรับส่งต่อผู้ป่วย</li>
+            <li>ผ่าตัดตามแผนและผ่าตัดฉุกเฉิน</li>
+            <li>ระงับความรู้สึกแบบทั่วไป (General anesthesia)</li>
+            <li>ระงับความรู้สึกเฉพาะส่วนหรือบล็อกเส้นประสาท (Regional anesthesia)</li>
+            <li>ให้ยาสงบประสาทร่วมกับการระงับความรู้สึก (Sedation)</li>
+            <li>ประเมินความพร้อมและวางแผนก่อนผ่าตัด (Pre-anesthesia evaluation)</li>
+            <li>ดูแลผู้ป่วยในห้องพักฟื้นหลังผ่าตัด (PACU)</li>
+            <li>ให้คำปรึกษาการระงับความรู้สึกสำหรับผู้ป่วยเฉพาะราย</li>
+          </ul>
+          <p class="note">ประเภทการผ่าตัดขึ้นอยู่กับสาขาที่โรงพยาบาลเปิดให้บริการ สอบถามเพิ่มเติมได้ที่หน่วยงาน</p>
+        </div>
+      </section>
+
+      <!-- ศูนย์ความรู้ -->
+      <section class="page" id="knowledge">
+        <h2>ศูนย์ความรู้</h2>
+        <p class="note">เนื้อหาด้านล่างเป็นแนวทางทั่วไป ผู้ป่วยแต่ละรายอาจได้รับคำแนะนำแตกต่างกัน ควรปฏิบัติตามคำสั่งของแพทย์และทีมรักษา</p>
+
+        <div class="card">
+          <h3>การเตรียมตัวก่อนผ่าตัด</h3>
+          <p><b>1. การงดน้ำและงดอาหาร</b></p>
+          <ul class="list-clean">
+            <li>งดอาหารหนัก เช่น เนื้อสัตว์ ของทอด อย่างน้อย 8 ชั่วโมงก่อนผ่าตัด</li>
+            <li>อาหารเบา เช่น ขนมปัง นม อย่างน้อย 6 ชั่วโมง</li>
+            <li>น้ำใส เช่น น้ำเปล่า น้ำหวานใส ไม่มีฟอง อย่างน้อย 2 ชั่วโมง</li>
+          </ul>
+          <p class="note">หากแพทย์หรือวิสัญญีแพทย์นัดให้งดน้ำงดอาหารต่างจากนี้ ให้ปฏิบัติตามคำแนะนำของแพทย์เป็นหลัก</p>
+
+          <p><b>2. ยาที่ต้องแจ้งแพทย์</b></p>
+          <ul class="list-clean">
+            <li>ยาละลายลิ่มเลือด เช่น แอสไพริน วาร์ฟาริน โคลพิโดเกรล</li>
+            <li>ยารักษาเบาหวาน ทั้งแบบรับประทานและแบบฉีด</li>
+            <li>ยาความดัน ยาหัวใจ และยาพ่น</li>
+            <li>ยาสมุนไพร อาหารเสริม และวิตามิน</li>
+            <li>ยาที่เคยแพ้ หรือเคยมีอาการแพ้ยาและอาหาร</li>
+          </ul>
+          <p>ไม่ควรหยุดยาด้วยตนเองก่อนได้รับคำแนะนำจากแพทย์</p>
+
+          <p><b>3. สิ่งที่ควรนำมาในวันผ่าตัด</b></p>
+          <ul class="list-clean">
+            <li>บัตรประชาชน และสิทธิการรักษา</li>
+            <li>ใบส่งตัวและเอกสารนัดหมาย</li>
+            <li>ผลตรวจทางห้องปฏิบัติการ ฟิล์มเอกซเรย์ หรือผลตรวจเดิม</li>
+            <li>รายการยาที่รับประทานประจำ</li>
+          </ul>
+
+          <p><b>4. การเตรียมตัวในวันผ่าตัด</b></p>
+          <ul class="list-clean">
+            <li>อาบน้ำทำความสะอาดร่างกาย ไม่ทาโลชั่นหรือแป้งบริเวณที่จะผ่าตัด</li>
+            <li>ถอดเครื่องประดับ ฟันปลอม คอนแทคเลนส์ และเล็บปลอมออก</li>
+            <li>ไม่แต่งหน้าและไม่ทาเล็บ เพื่อให้แพทย์ติดตามอาการได้</li>
+            <li>แจ้งเจ้าหน้าที่ทันทีหากมีไข้ ไอ เจ็บคอ หรือรู้สึกไม่สบายก่อนผ่าตัด</li>
+            <li>ควรมีญาติหรือผู้ดูแลเดินทางมาด้วย</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>การดูแลตนเองหลังผ่าตัด</h3>
+          <p><b>1. การดูแลแผลผ่าตัด</b></p>
+          <ul class="list-clean">
+            <li>รักษาแผลให้แห้งและสะอาด ปฏิบัติตามคำแนะนำของแพทย์อย่างเคร่งครัด</li>
+            <li>สังเกตเลือดซึม บวม แดง ร้อน หรือมีหนองบริเวณแผล</li>
+            <li>งดแกะเกาหรือแคะแผล และงดให้แผลโดนน้ำจนกว่าแพทย์จะอนุญาต</li>
+            <li>มาตรวจตามนัดเพื่อดูแผลและตัดไหมตามกำหนด</li>
+          </ul>
+
+          <p><b>2. การรับประทานยาและการพักฟื้น</b></p>
+          <ul class="list-clean">
+            <li>รับประทานยาตามที่แพทย์สั่งให้ครบถ้วน</li>
+            <li>พักผ่อนให้เพียงพอ งดยกของหนักหรือออกกำลังกายตามคำแนะนำของแพทย์</li>
+            <li>หลังได้รับยาระงับความรู้สึก ควรงดขับรถและงานที่ต้องใช้สมาธิอย่างน้อย 24 ชั่วโมง</li>
+            <li>รับประทานอาหารที่มีประโยชน์และดื่มน้ำให้เพียงพอ</li>
+          </ul>
+
+          <p><b>3. อาการที่ควรกลับมาพบแพทย์ทันที</b></p>
+          <ul class="list-clean">
+            <li>ไข้สูงเกิน 38.5 องศาเซลเซียส หรือมีไข้ต่อเนื่อง</li>
+            <li>แผลมีเลือดออกมาก แผลแยก หรือมีหนอง</li>
+            <li>เจ็บหน้าอก หายใจลำบาก หรือใจสั่น</li>
+            <li>คลื่นไส้อาเจียนรุนแรง ปัสสาวะไม่ออก หรือปวดท้องรุนแรง</li>
+            <li>ชา อ่อนแรง หรือเคลื่อนไหวแขนขาผิดปกติ</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>เนื้อหาตามหัตถการ</h3>
+          <p>เลือกประเภทหัตถการเพื่อดูคำแนะนำเฉพาะทาง (อยู่ระหว่างรวบรวมเนื้อหาและสื่อประกอบ)</p>
+          <div class="chips">
+            <span class="chip">ผ่าตัดทั่วไป</span>
+            <span class="chip">กระดูกและข้อ</span>
+            <span class="chip">สูติ–นรีเวช</span>
+            <span class="chip">ทางเดินอาหาร</span>
+            <span class="chip">อื่น ๆ</span>
+          </div>
+          <div class="media-row">
+            <div class="media-box"><span class="ico">🖼️</span><b>ภาพประกอบ</b><small>ภาพขั้นตอนการเตรียมตัว</small></div>
+            <div class="media-box"><span class="ico">📊</span><b>อินโฟกราฟิก</b><small>สรุปคำแนะนำแบบเข้าใจง่าย</small></div>
+            <div class="media-box"><span class="ico">▶️</span><b>วิดีโอ</b><small>คลิปสาธิตและคำแนะนำ</small></div>
+          </div>
+          <p class="note">พื้นที่นี้เตรียมไว้สำหรับภาพ อินโฟกราฟิก และวิดีโอของแต่ละหัตถการ เมื่อได้รับไฟล์สื่อจริงจะนำมาใส่ให้ครับ</p>
+        </div>
+      </section>
+
+      <!-- ติดต่อเรา -->
+      <section class="page" id="contact">
+        <h2>ติดต่อเรา</h2>
+        <div class="card">
+          <p><b>ที่อยู่:</b> <span data-b="address"></span></p>
+          <p><b>โทรศัพท์:</b> <a id="telLink" target="_top"></a></p>
+          <p><b>เวลาทำการ:</b> <span data-b="hours"></span></p>
+          <a class="btn" id="mapLink" target="_blank" rel="noopener">เปิดแผนที่ Google Maps</a>
+        </div>
+      </section>
+
+      <!-- ดาวน์โหลดเอกสาร -->
+      <section class="page" id="download">
+        <h2>ดาวน์โหลดเอกสาร</h2>
+        <div class="card">
+          <p>เอกสารทางวิชาการสำหรับบุคลากรโรงพยาบาล (CNPG, WI และแบบฟอร์ม) อยู่ในระบบสำหรับบุคลากร กรุณาเข้าสู่ระบบด้วยบัญชี Google ที่ได้รับอนุญาต</p>
+          <p class="note">ระบบนี้สำหรับบุคลากรที่ได้รับอนุญาตเท่านั้น หากยังไม่มีสิทธิ์ กรุณาติดต่อผู้ดูแลระบบ</p>
+          <a class="btn staffLink" target="_top">เข้าสู่ระบบเพื่อดาวน์โหลดเอกสาร</a>
+        </div>
+      </section>
+
+      <!-- รายงานผลการทำงาน -->
+      <section class="page" id="reports">
+        <h2>รายงานผลการทำงาน</h2>
+        <div class="card">
+          <p>ระบบรายงานสำหรับบุคลากรและผู้บริหารหน่วยงาน ต้องเข้าสู่ระบบด้วยบัญชี Google ที่ได้รับอนุญาตก่อนใช้งาน</p>
+          <p class="note">ข้อมูลรายงานเป็นข้อมูลภายใน ห้ามเผยแพร่ต่อสาธารณะ</p>
+          <button class="btn" id="reportBtn" type="button">เข้าสู่ระบบรายงาน</button>
+          <p class="note" id="reportMsg" hidden>ระบบรายงานยังไม่เชื่อมต่อฐานข้อมูล — อยู่ระหว่างพัฒนาส่วนหลังบ้านสำหรับบันทึกและแก้ไขข้อมูล</p>
+        </div>
+
+        <div class="grid">
+          <div class="card report-card">
+            <b>Dashboard</b>
+            <p>Dashboard OR และ Dashboard OR Staff</p>
+            <span class="tag">ต้องเข้าสู่ระบบ</span>
+          </div>
+          <div class="card report-card">
+            <b>รายงานทำหัตถการ</b>
+            <p>Operation — จำนวนและประเภทหัตถการ</p>
+            <span class="tag">ต้องเข้าสู่ระบบ</span>
+          </div>
+          <div class="card report-card">
+            <b>รายงานทางวิสัญญี</b>
+            <p>Anesthesia — ข้อมูลการระงับความรู้สึก</p>
+            <span class="tag">ต้องเข้าสู่ระบบ</span>
+          </div>
+          <div class="card report-card">
+            <b>Productivity and Staff</b>
+            <p>จำนวนเจ้าหน้าที่, สรุปยอดผู้ป่วยรายเดือน, HPPD, NHPPD</p>
+            <span class="tag">ต้องเข้าสู่ระบบ</span>
+          </div>
+          <div class="card report-card">
+            <b>รายงานอุณหภูมิ</b>
+            <p>ตู้เย็นยา, ตู้ทำอุณหภูมิน้ำเกลือ, ห้องเก็บอุปกรณ์ปราศจากเชื้อ</p>
+            <span class="tag">ต้องเข้าสู่ระบบ</span>
+          </div>
+        </div>
+
+        <div class="card admin-note">
+          <b>สำหรับผู้ดูแลระบบ</b>
+          <p>ผู้ดูแลสามารถเพิ่ม แก้ไข และบันทึกข้อมูลรายงานได้ผ่านระบบหลังบ้าน โดยกำหนดสิทธิ์ผู้ดูแลได้มากกว่า 1 คน</p>
+          <p class="note">ส่วนนี้ต้องเชื่อมต่อฐานข้อมูล (เช่น Google Sheets ผ่าน Apps Script) จึงจะบันทึกข้อมูลได้จริง — ยังไม่ได้เปิดใช้งานในเวอร์ชันนี้</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="in">
+        <span><span data-b="unit"></span> <span data-b="hospital"></span></span>
+        <span><span data-b="address"></span></span>
+        <span>โทร. <span data-b="phone"></span></span>
+        <span>เวลาทำการ <span data-b="hours"></span></span>
+        <span>ปรับปรุงล่าสุด <span data-b="updated"></span></span>
+      </div>
+    </footer>
   </div>
-  <div class="grid">
-    <button class="tile" onclick="go('services')"><b>ขอบเขตการให้บริการ</b><span>ประเภทการผ่าตัดและเวลาทำการ</span></button>
-    <button class="tile" onclick="go('services','pre')"><b>คู่มือก่อนผ่าตัด</b><span>เตรียมตัวอย่างไรก่อนวันผ่าตัด</span></button>
-    <button class="tile" onclick="go('services','post')"><b>คู่มือหลังผ่าตัด</b><span>ดูแลตนเองและอาการที่ควรพบแพทย์</span></button>
-    <button class="tile" onclick="go('contact')"><b>ติดต่อเรา</b><span>โทรศัพท์ และแผนที่</span></button>
-    <a class="tile staff" id="staffTile" target="_top"><b>สำหรับบุคลากร</b><span>เข้าสู่ระบบด้วยบัญชี Google</span></a>
-  </div>
-  <h2>ข่าวล่าสุด</h2>
-  <div id="newsHome"></div>
-  <button class="btn" onclick="go('news')" style="border:0;font:inherit;cursor:pointer">ดูข่าวทั้งหมด</button>
-</section>
-
-<!-- เกี่ยวกับเรา -->
-<section class="page" id="about">
-  <h2>เกี่ยวกับเรา</h2>
-  <div class="card"><b>วิสัยทัศน์</b>
-    <p>เป็นหน่วยงานที่ให้บริการผ่าตัดและระงับความรู้สึกอย่างมีคุณภาพ ปลอดภัย ได้มาตรฐาน และเป็นที่ไว้วางใจของผู้รับบริการ</p></div>
-  <div class="card"><b>พันธกิจ</b>
-    <ul>
-      <li>ให้บริการผ่าตัดและระงับความรู้สึกที่มีคุณภาพ ปลอดภัย ตามมาตรฐานวิชาชีพ</li>
-      <li>พัฒนาคุณภาพและความปลอดภัยของผู้ป่วยอย่างต่อเนื่อง</li>
-      <li>พัฒนาศักยภาพบุคลากรและนำเทคโนโลยีที่เหมาะสมมาใช้</li>
-      <li>สร้างความพึงพอใจและความไว้วางใจของผู้รับบริการและญาติ</li>
-      <li>บริหารจัดการทรัพยากรอย่างคุ้มค่า โปร่งใส และตรวจสอบได้</li>
-    </ul></div>
-  <div class="card"><b>โครงสร้างองค์กรและผู้บริหาร</b>
-    <p>หน่วยงานประกอบด้วยทีมสหสาขาวิชาชีพที่ทำงานร่วมกัน ดังนี้</p>
-    <ul>
-      <li>หัวหน้าหน่วยงานห้องผ่าตัดและวิสัญญี</li>
-      <li>วิสัญญีแพทย์</li>
-      <li>พยาบาลวิชาชีพประจำห้องผ่าตัด</li>
-      <li>พยาบาลวิสัญญี</li>
-      <li>ผู้ช่วยเหลือคนไข้และเจ้าหน้าที่สนับสนุน</li>
-    </ul>
-    <p class="note">รายชื่อผู้บริหารและแผนผังองค์กรฉบับสมบูรณ์ สอบถามได้ที่หน่วยงาน</p></div>
-  <div class="card"><b>มาตรฐานและคุณภาพการบริการ</b>
-    <p>หน่วยงานดำเนินงานโดยยึดมาตรฐานความปลอดภัยของผู้ป่วย (Patient Safety Goals) และพัฒนาคุณภาพอย่างต่อเนื่อง เช่น</p>
-    <ul>
-      <li>การระบุตัวผู้ป่วยและการทำ Time Out ก่อนเริ่มผ่าตัด</li>
-      <li>การป้องกันการติดเชื้อบริเวณแผลผ่าตัด</li>
-      <li>การบริหารยาและสารน้ำอย่างปลอดภัย</li>
-      <li>การเฝ้าระวังและดูแลผู้ป่วยระหว่างและหลังการระงับความรู้สึก</li>
-      <li>การบันทึกข้อมูลและทบทวนเหตุการณ์เพื่อป้องกันการเกิดซ้ำ</li>
-    </ul></div>
-</section>
-
-<!-- บริการ -->
-<section class="page" id="services">
-  <h2>บริการ</h2>
-  <div class="card"><b>ขอบเขตการให้บริการ</b>
-    <ul>
-      <li>ผ่าตัดผู้ป่วยนอก ผู้ป่วยใน และรับส่งต่อผู้ป่วย</li>
-      <li>ผ่าตัดตามแผนและผ่าตัดฉุกเฉิน</li>
-      <li>ระงับความรู้สึกแบบทั่วไป (General anesthesia)</li>
-      <li>ระงับความรู้สึกเฉพาะส่วนหรือบล็อกเส้นประสาท (Regional anesthesia)</li>
-      <li>ให้ยาสงบประสาทร่วมกับการระงับความรู้สึก (Sedation)</li>
-      <li>ประเมินความพร้อมและวางแผนก่อนผ่าตัด (Pre-anesthesia evaluation)</li>
-      <li>ดูแลผู้ป่วยในห้องพักฟื้นหลังผ่าตัด (PACU)</li>
-      <li>ให้คำปรึกษาการระงับความรู้สึกสำหรับผู้ป่วยเฉพาะราย</li>
-    </ul>
-    <p><b>เวลาทำการ:</b> <span data-b="hours"></span></p>
-    <p class="note">ประเภทการผ่าตัดขึ้นอยู่กับสาขาที่โรงพยาบาลเปิดให้บริการ สอบถามเพิ่มเติมได้ที่หน่วยงาน</p></div>
-  <div class="card" id="pre"><b>คู่มือก่อนผ่าตัด</b>
-    <p><b>1. การงดน้ำและงดอาหาร</b></p>
-    <ul>
-      <li>งดอาหารหนัก เช่น เนื้อสัตว์ ของทอด อย่างน้อย 8 ชั่วโมงก่อนผ่าตัด</li>
-      <li>อาหารเบา เช่น ขนมปัง นม อย่างน้อย 6 ชั่วโมง</li>
-      <li>น้ำใส เช่น น้ำเปล่า น้ำหวานใส ไม่มีฟอง อย่างน้อย 2 ชั่วโมง</li>
-    </ul>
-    <p class="note">หากแพทย์หรือวิสัญญีแพทย์นัดให้งดน้ำงดอาหารต่างจากนี้ ให้ปฏิบัติตามคำแนะนำของแพทย์เป็นหลัก</p>
-    <p><b>2. ยาที่ต้องแจ้งแพทย์</b></p>
-    <ul>
-      <li>ยาละลายลิ่มเลือด เช่น แอสไพริน วาร์ฟาริน โคลพิโดเกรล</li>
-      <li>ยารักษาเบาหวาน ทั้งแบบรับประทานและแบบฉีด</li>
-      <li>ยาความดัน ยาหัวใจ และยาพ่น</li>
-      <li>ยาสมุนไพร อาหารเสริม และวิตามิน</li>
-      <li>ยาที่เคยแพ้ หรือเคยมีอาการแพ้ยาและอาหาร</li>
-    </ul>
-    <p>ไม่ควรหยุดยาด้วยตนเองก่อนได้รับคำแนะนำจากแพทย์</p>
-    <p><b>3. สิ่งที่ควรนำมาในวันผ่าตัด</b></p>
-    <ul>
-      <li>บัตรประชาชน และสิทธิการรักษา</li>
-      <li>ใบส่งตัวและเอกสารนัดหมาย</li>
-      <li>ผลตรวจทางห้องปฏิบัติการ ฟิล์มเอกซเรย์ หรือผลตรวจเดิม</li>
-      <li>รายการยาที่รับประทานประจำ</li>
-    </ul>
-    <p><b>4. การเตรียมตัวในวันผ่าตัด</b></p>
-    <ul>
-      <li>อาบน้ำทำความสะอาดร่างกาย ไม่ทาโลชั่นหรือแป้งบริเวณที่จะผ่าตัด</li>
-      <li>ถอดเครื่องประดับ ฟันปลอม คอนแทคเลนส์ และเล็บปลอมออก</li>
-      <li>ไม่แต่งหน้าและไม่ทาเล็บ เพื่อให้แพทย์ติดตามอาการได้</li>
-      <li>แจ้งเจ้าหน้าที่ทันทีหากมีไข้ ไอ เจ็บคอ หรือรู้สึกไม่สบายก่อนผ่าตัด</li>
-      <li>ควรมีญาติหรือผู้ดูแลเดินทางมาด้วย</li>
-    </ul></div>
-  <div class="card" id="post"><b>คู่มือหลังผ่าตัด</b>
-    <p><b>1. การดูแลแผลผ่าตัด</b></p>
-    <ul>
-      <li>รักษาแผลให้แห้งและสะอาด ปฏิบัติตามคำแนะนำของแพทย์อย่างเคร่งครัด</li>
-      <li>สังเกตเลือดซึม บวม แดง ร้อน หรือมีหนองบริเวณแผล</li>
-      <li>งดแกะเกาหรือแคะแผล และงดให้แผลโดนน้ำจนกว่าแพทย์จะอนุญาต</li>
-      <li>มาตรวจตามนัดเพื่อดูแผลและตัดไหมตามกำหนด</li>
-    </ul>
-    <p><b>2. การรับประทานยาและการพักฟื้น</b></p>
-    <ul>
-      <li>รับประทานยาตามที่แพทย์สั่งให้ครบถ้วน</li>
-      <li>พักผ่อนให้เพียงพอ งดยกของหนักหรือออกกำลังกายตามคำแนะนำของแพทย์</li>
-      <li>หลังได้รับยาระงับความรู้สึก ควรงดขับรถและงานที่ต้องใช้สมาธิอย่างน้อย 24 ชั่วโมง</li>
-      <li>รับประทานอาหารที่มีประโยชน์และดื่มน้ำให้เพียงพอ</li>
-    </ul>
-    <p><b>3. อาการที่ควรกลับมาพบแพทย์ทันที</b></p>
-    <ul>
-      <li>ไข้สูงเกิน 38.5 องศาเซลเซียส หรือมีไข้ต่อเนื่อง</li>
-      <li>แผลมีเลือดออกมาก แผลแยก หรือมีหนอง</li>
-      <li>เจ็บหน้าอก หายใจลำบาก หรือใจสั่น</li>
-      <li>คลื่นไส้อาเจียนรุนแรง ปัสสาวะไม่ออก หรือปวดท้องรุนแรง</li>
-      <li>ชา อ่อนแรง หรือเคลื่อนไหวแขนขาผิดปกติ</li>
-    </ul>
-    <p class="note">ข้อมูลนี้เป็นแนวทางทั่วไป ผู้ป่วยแต่ละรายอาจได้รับคำแนะนำแตกต่างกัน ควรปฏิบัติตามคำสั่งของแพทย์และทีมรักษา</p></div>
-</section>
-
-<!-- ศูนย์ความรู้ -->
-<section class="page" id="knowledge">
-  <h2>ศูนย์ความรู้</h2>
-  <div class="card"><b>การเตรียมตัวก่อนผ่าตัด</b>
-    <p>การงดน้ำงดอาหาร รายการยาที่ต้องแจ้งแพทย์ และสิ่งที่ควรนำมาในวันผ่าตัด</p>
-    <button class="btn" onclick="go('services','pre')" style="border:0;font:inherit;cursor:pointer">อ่านคู่มือก่อนผ่าตัด</button></div>
-  <div class="card"><b>การดูแลตนเองหลังผ่าตัด</b>
-    <p>การดูแลแผล การรับประทานยา การพักฟื้น และอาการที่ควรกลับมาพบแพทย์</p>
-    <button class="btn" onclick="go('services','post')" style="border:0;font:inherit;cursor:pointer">อ่านคู่มือหลังผ่าตัด</button></div>
-  <div class="card"><b>คำถามที่พบบ่อย</b>
-    <p><b>ต้องงดน้ำงดอาหารนานแค่ไหน?</b><br>โดยทั่วไปงดอาหารหนัก 8 ชั่วโมง อาหารเบา 6 ชั่วโมง และน้ำใส 2 ชั่วโมงก่อนผ่าตัด แต่ให้ปฏิบัติตามคำแนะนำของแพทย์หรือวิสัญญีแพทย์เป็นหลัก</p>
-    <p><b>หลังผ่าตัดขับรถได้เมื่อไร?</b><br>หากได้รับยาระงับความรู้สึกหรือยาสงบประสาท ควรงดขับรถอย่างน้อย 24 ชั่วโมง หรือจนกว่าจะรู้สึกตัวเต็มที่และได้รับอนุญาตจากแพทย์</p>
-    <p><b>มีไข้ก่อนวันผ่าตัดควรทำอย่างไร?</b><br>ควรแจ้งหน่วยงานหรือโรงพยาบาลทันที เพื่อให้แพทย์ประเมินว่าสามารถผ่าตัดได้ตามกำหนดหรือต้องเลื่อนออกไป</p>
-    <p><b>ญาติเข้าไปรอด้วยได้หรือไม่?</b><br>ขึ้นอยู่กับนโยบายของแต่ละโรงพยาบาล กรุณาสอบถามเจ้าหน้าที่ในวันที่มารับบริการ</p></div>
-</section>
-
-<!-- ข่าว -->
-<section class="page" id="news">
-  <h2>ข่าวประชาสัมพันธ์และกิจกรรม</h2>
-  <div id="newsAll"></div>
-</section>
-
-<!-- ดาวน์โหลดเอกสาร -->
-<section class="page" id="download">
-  <h2>ดาวน์โหลดเอกสาร</h2>
-  <div class="card">
-    <p>เอกสารทางวิชาการสำหรับบุคลากรโรงพยาบาล (CNPG, WI และแบบฟอร์ม) อยู่ในระบบสำหรับบุคลากร กรุณาเข้าสู่ระบบด้วยบัญชี Google ที่ได้รับอนุญาต</p>
-    <p class="note">ระบบนี้สำหรับบุคลากรที่ได้รับอนุญาตเท่านั้น หากยังไม่มีสิทธิ์ กรุณาติดต่อผู้ดูแลระบบ</p>
-    <a class="btn staffLink" target="_top">เข้าสู่ระบบเพื่อดาวน์โหลดเอกสาร</a>
-  </div>
-</section>
-
-<!-- ติดต่อ -->
-<section class="page" id="contact">
-  <h2>ช่องทางติดต่อ</h2>
-  <div class="card">
-    <p><b>ที่อยู่:</b> <span data-b="address"></span></p>
-    <p><b>โทรศัพท์:</b> <a id="telLink" target="_top"></a></p>
-    <p><b>เวลาทำการ:</b> <span data-b="hours"></span></p>
-    <a class="btn" id="mapLink" target="_blank" rel="noopener">เปิดแผนที่ Google Maps</a>
-  </div>
-</section>
-</main>
-
-<footer><div>
-  <div><span data-b="unit"></span> <span data-b="hospital"></span> | <span data-b="address"></span></div>
-  <div>โทรศัพท์: <span data-b="phone"></span></div>
-  <div>เวลาทำการ: <span data-b="hours"></span></div>
-  <div>ปรับปรุงล่าสุด: <span data-b="updated"></span></div>
-</div></footer>
+</div>
 
 <script>
 // ===== แก้ข้อมูลตรงนี้ =====
@@ -245,29 +446,48 @@ var SITE = {
   tel: '056709555,121',
   hours: '8.00 - 16.00 น. วันเวลาราชการ หยุดเสาร์-อาทิตย์และวันหยุดนักขัตฤกษ์',
   updated: 'ธันวาคม 2569',
-  staffUrl: 'https://script.google.com/macros/s/AKfycbwrUjcs8hbsDwQXtuABPaCxzrDpdRyrRtvYqpphy8YTwN3dY-C3g2TiU_zdIxdPDlIeug/exec'
+  staffUrl: 'https://script.google.com/macros/s/AKfycbwrUjcs8hbsDwQXtuABPaCxzrDpdRyrRtvYqpphy8YTwN3dY-C3g2TiU_zdIxdPDlIeug/exec',
+  reportUrl: '' // ใส่ลิงก์ระบบรายงานภายหลัง เช่น Apps Script /exec
 };
 var NEWS = [ // เรียงจากใหม่ไปเก่า
   {date: '1 ธ.ค. 2569', title: 'ปรับปรุงคู่มือการเตรียมตัวก่อนผ่าตัด', text: 'เพิ่มรายละเอียดการงดน้ำงดอาหาร รายการยาที่ต้องแจ้งแพทย์ และเอกสารที่ควรนำมาในวันผ่าตัด เพื่อให้ผู้รับบริการเตรียมตัวได้ถูกต้อง'},
   {date: '18 พ.ย. 2569', title: 'แนวทางประเมินผู้ป่วยก่อนระงับความรู้สึก', text: 'ทีมวิสัญญีปรับแนวทางการประเมินความพร้อมและวางแผนระงับความรู้สึกสำหรับผู้ป่วยกลุ่มเสี่ยง เพื่อเพิ่มความปลอดภัยก่อน ระหว่าง และหลังผ่าตัด'},
   {date: '3 พ.ย. 2569', title: 'ช่องทางติดต่อและเวลาทำการ', text: 'ผู้รับบริการสามารถสอบถาม เลื่อนนัด หรือขอคำปรึกษาได้ที่หน่วยงานตามเวลาทำการ หรือโทร 056-709555 ต่อ 121'}
 ];
-var PAGES = [['home','หน้าแรก'],['about','เกี่ยวกับเรา'],['services','บริการ'],['knowledge','ศูนย์ความรู้'],['news','ข่าวและกิจกรรม'],['download','ดาวน์โหลดเอกสาร'],['contact','ติดต่อเรา']];
+var PAGES = [
+  ['home','หน้าแรก'],
+  ['about','เกี่ยวกับเรา'],
+  ['services','บริการ'],
+  ['knowledge','ศูนย์ความรู้'],
+  ['contact','ติดต่อเรา'],
+  ['download','ดาวน์โหลดเอกสาร'],
+  ['reports','รายงานผลการทำงาน']
+];
 // ===========================
 function $(s){return document.querySelector(s)}
 function each(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
+
 function go(id,anchor){
   each('.page',function(p){p.classList.toggle('on',p.id===id)});
-  each('#tabs button',function(b){b.classList.toggle('on',b.dataset.id===id)});
+  each('#nav button',function(b){b.classList.toggle('on',b.dataset.id===id)});
   var t=anchor?document.getElementById(anchor):null;
   if(t){t.scrollIntoView({behavior:'smooth'})}else{window.scrollTo(0,0)}
 }
+
 each('[data-b]',function(e){e.textContent=SITE[e.dataset.b]});
 document.title=SITE.unit+' '+SITE.hospital;
+
+// เมนูด้านซ้าย
 PAGES.forEach(function(p){
-  var b=document.createElement('button');b.textContent=p[1];b.dataset.id=p[0];
-  b.onclick=function(){go(p[0])};$('#tabs').appendChild(b);
+  var b=document.createElement('button');
+  b.type='button';
+  b.textContent=p[1];
+  b.dataset.id=p[0];
+  b.onclick=function(){go(p[0])};
+  $('#nav').appendChild(b);
 });
+
+// ข่าวหน้าแรก
 function newsHtml(list){
   return list.map(function(n){
     var d=document.createElement('div');d.className='card';
@@ -277,12 +497,36 @@ function newsHtml(list){
     d.appendChild(a);d.appendChild(t);d.appendChild(p);return d;
   });
 }
-newsHtml(NEWS.slice(0,3)).forEach(function(d){$('#newsHome').appendChild(d)});
-newsHtml(NEWS).forEach(function(d){$('#newsAll').appendChild(d)});
-$('#staffTile').href=SITE.staffUrl;
+newsHtml(NEWS).forEach(function(d){$('#newsHome').appendChild(d)});
+
+// ลิงก์ระบบบุคลากร
 each('.staffLink',function(a){a.href=SITE.staffUrl});
+
+// ลิงก์ติดต่อ
 var tl=$('#telLink');tl.textContent=SITE.phone;tl.href='tel:'+SITE.tel;
 $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SITE.hospital+' '+SITE.address);
+
+// ปุ่มรายงาน
+$('#reportBtn').onclick=function(){
+  if(SITE.reportUrl){window.location.href=SITE.reportUrl}
+  else{$('#reportMsg').hidden=false}
+};
+
+// หน้าเปิด
+function enterSite(){
+  var w=$('#welcome');
+  if(w.classList.contains('gone'))return;
+  w.classList.add('gone');
+  $('#app').hidden=false;
+  document.body.classList.remove('locked');
+  setTimeout(function(){w.hidden=true},600);
+  go('home');
+}
+$('#enterBtn').onclick=enterSite;
+document.addEventListener('keydown',function(e){
+  if(!$('#welcome').hidden && (e.key==='Enter'||e.key===' ')){e.preventDefault();enterSite()}
+});
+
 go('home');
 </script>
 </body>

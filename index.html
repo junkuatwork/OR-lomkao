@@ -381,44 +381,59 @@ footer span{opacity:.92}
       <section class="page" id="reports">
         <h2>รายงานผลการทำงาน</h2>
         <div class="card">
-          <p>ระบบรายงานสำหรับบุคลากรและผู้บริหารหน่วยงาน ต้องเข้าสู่ระบบด้วยบัญชี Google ที่ได้รับอนุญาตก่อนใช้งาน</p>
-          <p class="note">ข้อมูลรายงานเป็นข้อมูลภายใน ห้ามเผยแพร่ต่อสาธารณะ</p>
-          <button class="btn" id="reportBtn" type="button">เข้าสู่ระบบรายงาน</button>
-          <p class="note" id="reportMsg" hidden>ระบบรายงานยังไม่เชื่อมต่อฐานข้อมูล — อยู่ระหว่างพัฒนาส่วนหลังบ้านสำหรับบันทึกและแก้ไขข้อมูล</p>
+          <p>ระบบรายงานสำหรับบุคลากรและผู้บริหารหน่วยงาน ใช้ชื่อผู้ใช้และรหัสผ่านที่ผู้ดูแลระบบกำหนด (แยกจากระบบดาวน์โหลดเอกสาร)</p>
+          <p class="note">ข้อมูลรายงานเป็นข้อมูลภายใน ห้ามเผยแพร่ต่อสาธารณะ — ระบบนี้ไม่มีชื่อหรือ HN ผู้ป่วย</p>
+          <a class="btn reportLink" target="_top">เข้าสู่ระบบรายงาน</a>
         </div>
 
         <div class="grid">
           <div class="card report-card">
-            <b>Dashboard</b>
-            <p>Dashboard OR และ Dashboard OR Staff</p>
-            <span class="tag">ต้องเข้าสู่ระบบ</span>
+            <b>Dashboard OR</b>
+            <p>ภาพรวมเคสผ่าตัด ในเวลา/นอกเวลา และวิธีการดมยา</p>
+            <span class="tag">ข้อมูลภายใน</span>
           </div>
           <div class="card report-card">
-            <b>รายงานทำหัตถการ</b>
-            <p>Operation — จำนวนและประเภทหัตถการ</p>
-            <span class="tag">ต้องเข้าสู่ระบบ</span>
+            <b>Dashboard Hospital Staff</b>
+            <p>ภาพรวมกำลังคนและผลงานของหน่วยงาน</p>
+            <span class="tag">ข้อมูลภายใน</span>
           </div>
           <div class="card report-card">
-            <b>รายงานทางวิสัญญี</b>
-            <p>Anesthesia — ข้อมูลการระงับความรู้สึก</p>
-            <span class="tag">ต้องเข้าสู่ระบบ</span>
+            <b>Operations</b>
+            <p>สรุปหัตถการ แยกหมวด Major/Minor Gyne และ Surgery</p>
+            <span class="tag">ข้อมูลภายใน</span>
           </div>
           <div class="card report-card">
-            <b>Productivity and Staff</b>
+            <b>Anesthesia</b>
+            <p>สรุปข้อมูลการระงับความรู้สึก</p>
+            <span class="tag">ข้อมูลภายใน</span>
+          </div>
+          <div class="card report-card">
+            <b>Productivity &amp; Staff</b>
             <p>จำนวนเจ้าหน้าที่, สรุปยอดผู้ป่วยรายเดือน, HPPD, NHPPD</p>
-            <span class="tag">ต้องเข้าสู่ระบบ</span>
+            <span class="tag">ข้อมูลภายใน</span>
           </div>
           <div class="card report-card">
-            <b>รายงานอุณหภูมิ</b>
+            <b>Temperature</b>
             <p>ตู้เย็นยา, ตู้ทำอุณหภูมิน้ำเกลือ, ห้องเก็บอุปกรณ์ปราศจากเชื้อ</p>
-            <span class="tag">ต้องเข้าสู่ระบบ</span>
+            <span class="tag">ข้อมูลภายใน</span>
           </div>
+        </div>
+
+        <div class="card">
+          <h3>ส่วนบันทึกข้อมูล (สำหรับเจ้าหน้าที่)</h3>
+          <p>หลังเข้าสู่ระบบด้วยบัญชีที่ได้รับอนุญาต จะเห็นเมนูสำหรับบันทึกข้อมูลดังนี้</p>
+          <ul class="list-clean">
+            <li>ลงข้อมูลเจ้าหน้าที่ / ยอดผู้ป่วย</li>
+            <li>บันทึกอุณหภูมิ</li>
+            <li>Stock OR</li>
+            <li>เบิกค่าตอบแทนนอกเวลา</li>
+          </ul>
         </div>
 
         <div class="card admin-note">
           <b>สำหรับผู้ดูแลระบบ</b>
-          <p>ผู้ดูแลสามารถเพิ่ม แก้ไข และบันทึกข้อมูลรายงานได้ผ่านระบบหลังบ้าน โดยกำหนดสิทธิ์ผู้ดูแลได้มากกว่า 1 คน</p>
-          <p class="note">ส่วนนี้ต้องเชื่อมต่อฐานข้อมูล (เช่น Google Sheets ผ่าน Apps Script) จึงจะบันทึกข้อมูลได้จริง — ยังไม่ได้เปิดใช้งานในเวอร์ชันนี้</p>
+          <p>เพิ่ม/แก้ไขผู้ใช้และกำหนดสิทธิ์ได้ที่เมนู <b>จัดการผู้ใช้</b> ภายในระบบรายงาน (เห็นเฉพาะบัญชี admin) รองรับผู้ดูแลมากกว่า 1 คน</p>
+          <p class="note">บัญชีของระบบรายงานเป็นชื่อผู้ใช้/รหัสผ่าน แยกจากบัญชี Google ที่ใช้ดาวน์โหลดเอกสาร</p>
         </div>
       </section>
 
@@ -447,7 +462,7 @@ var SITE = {
   hours: '8.00 - 16.00 น. วันเวลาราชการ หยุดเสาร์-อาทิตย์และวันหยุดนักขัตฤกษ์',
   updated: 'ธันวาคม 2569',
   staffUrl: 'https://script.google.com/macros/s/AKfycbwrUjcs8hbsDwQXtuABPaCxzrDpdRyrRtvYqpphy8YTwN3dY-C3g2TiU_zdIxdPDlIeug/exec',
-  reportUrl: '' // ใส่ลิงก์ระบบรายงานภายหลัง เช่น Apps Script /exec
+  reportUrl: 'https://script.google.com/macros/s/AKfycbyhMO9K0rdtSOrOABN6BvefCvtgZdCedLj3lRTQAhMFsloBR_aJLyF0UG3yIDUIwNM_/exec'
 };
 var NEWS = [ // เรียงจากใหม่ไปเก่า
   {date: '1 ธ.ค. 2569', title: 'ปรับปรุงคู่มือการเตรียมตัวก่อนผ่าตัด', text: 'เพิ่มรายละเอียดการงดน้ำงดอาหาร รายการยาที่ต้องแจ้งแพทย์ และเอกสารที่ควรนำมาในวันผ่าตัด เพื่อให้ผู้รับบริการเตรียมตัวได้ถูกต้อง'},
@@ -506,11 +521,8 @@ each('.staffLink',function(a){a.href=SITE.staffUrl});
 var tl=$('#telLink');tl.textContent=SITE.phone;tl.href='tel:'+SITE.tel;
 $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SITE.hospital+' '+SITE.address);
 
-// ปุ่มรายงาน
-$('#reportBtn').onclick=function(){
-  if(SITE.reportUrl){window.location.href=SITE.reportUrl}
-  else{$('#reportMsg').hidden=false}
-};
+// ลิงก์ระบบรายงาน
+each('.reportLink',function(a){a.href=SITE.reportUrl});
 
 // หน้าเปิด
 function enterSite(){

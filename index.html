@@ -145,14 +145,10 @@ a.media-box:hover{border-color:#7dbdcd;transform:translateY(-2px);box-shadow:0 8
 .media-box small{font-size:.78rem}
 
 /* รายงาน */
-.report-card{display:flex;flex-direction:column}
-a.report-card{text-decoration:none;color:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
-a.report-card:hover{transform:translateY(-2px);border-color:#9fd0dd;box-shadow:0 8px 22px rgba(16,52,63,.1)}
-a.report-card:hover .go{color:var(--c2)}
-.report-card b{color:var(--c2)}
-.report-card p{margin:.3em 0;font-size:.9rem;color:var(--mut)}
-.report-card .go{margin-top:auto;padding-top:8px;font-size:.85rem;font-weight:600;color:var(--c1)}
-.report-card .tag{align-self:flex-start;margin-top:auto}
+.static-list{display:grid;gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.static-list li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:11px 14px;color:var(--c2);font-weight:600;font-size:.95rem;line-height:1.4}
+.static-list li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c1);flex:0 0 auto}
 .admin-note{border-style:dashed;background:#fbfdfe}
 
 /* Footer */
@@ -346,48 +342,36 @@ footer span{opacity:.92}
         <h2>รายงานผลการทำงาน</h2>
         <div class="card">
           <p>ระบบรายงานสำหรับบุคลากรและผู้บริหารหน่วยงาน ใช้ชื่อผู้ใช้และรหัสผ่านที่ผู้ดูแลระบบกำหนด (แยกจากระบบดาวน์โหลดเอกสาร)</p>
-          <p>คลิกที่รายงานที่ต้องการ ระบบจะพาไปหน้าเข้าสู่ระบบก่อน แล้วเปิดรายงานหน้านั้นโดยตรง</p>
           <p class="note">ข้อมูลรายงานเป็นข้อมูลภายใน ห้ามเผยแพร่ต่อสาธารณะ — ระบบนี้ไม่มีชื่อหรือ HN ผู้ป่วย</p>
           <a class="btn reportLink" target="_top">เข้าสู่ระบบรายงาน</a>
         </div>
 
-        <div class="grid">
-          <a class="card report-card" data-page="dashor">
-            <b>Dashboard OR</b>
-            <p>ภาพรวมเคสผ่าตัด ในเวลา/นอกเวลา และวิธีการดมยา</p>
-            <span class="go">เปิดรายงาน →</span>
-          </a>
-          <a class="card report-card" data-page="dashstaff">
-            <b>Dashboard Hospital Staff</b>
-            <p>ภาพรวมกำลังคนและผลงานของหน่วยงาน</p>
-            <span class="go">เปิดรายงาน →</span>
-          </a>
-          <a class="card report-card" data-page="ops">
-            <b>Operations</b>
-            <p>สรุปหัตถการ แยกหมวด Major/Minor Gyne และ Surgery</p>
-            <span class="go">เปิดรายงาน →</span>
-          </a>
-          <a class="card report-card" data-page="anes">
-            <b>Anesthesia</b>
-            <p>สรุปข้อมูลการระงับความรู้สึก</p>
-            <span class="go">เปิดรายงาน →</span>
-          </a>
-          <a class="card report-card" data-page="report">
-            <b>Productivity &amp; Staff</b>
-            <p>จำนวนเจ้าหน้าที่, สรุปยอดผู้ป่วยรายเดือน, HPPD, NHPPD</p>
-            <span class="go">เปิดรายงาน →</span>
-          </a>
-          <a class="card report-card" data-page="temp">
-            <b>Temperature</b>
-            <p>ตู้เย็นยา, ตู้ทำอุณหภูมิน้ำเกลือ, ห้องเก็บอุปกรณ์ปราศจากเชื้อ</p>
-            <span class="go">เปิดรายงาน →</span>
-          </a>
+        <div class="card">
+          <h3>รายการรายงาน</h3>
+          <p>รายงานที่เปิดดูได้หลังเข้าสู่ระบบ</p>
+          <ul class="static-list">
+            <li>Dashboard OR</li>
+            <li>Dashboard Hospital Staff</li>
+            <li>Operations</li>
+            <li>Anesthesia</li>
+            <li>Productivity &amp; Staff</li>
+            <li>Temperature</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ลงข้อมูลเจ้าหน้าที่ -->
+      <section class="page" id="entry">
+        <h2>การลงข้อมูล (สำหรับเจ้าหน้าที่)</h2>
+        <div class="card">
+          <p>สำหรับเจ้าหน้าที่ที่ได้รับอนุญาต ใช้ชื่อผู้ใช้และรหัสผ่านของระบบรายงาน</p>
+          <p class="note">หลังเข้าสู่ระบบแล้ว ระบบจะพาไปยังเมนูลงข้อมูลโดยตรง</p>
+          <a class="btn entryLink" target="_top">เข้าสู่ระบบเพื่อลงข้อมูล</a>
         </div>
 
         <div class="card">
-          <h3>ส่วนบันทึกข้อมูล (สำหรับเจ้าหน้าที่)</h3>
-          <p>หลังเข้าสู่ระบบด้วยบัญชีที่ได้รับอนุญาต จะเห็นเมนูสำหรับบันทึกข้อมูลดังนี้</p>
-          <ul class="list-clean">
+          <h3>เมนูลงข้อมูล</h3>
+          <ul class="static-list">
             <li>ลงข้อมูลเจ้าหน้าที่ / ยอดผู้ป่วย</li>
             <li>บันทึกอุณหภูมิ</li>
             <li>Stock OR</li>
@@ -441,7 +425,8 @@ var PAGES = [
   ['knowledge','ศูนย์ความรู้'],
   ['contact','ติดต่อเรา'],
   ['download','ดาวน์โหลดเอกสาร'],
-  ['reports','รายงานผลการทำงาน']
+  ['reports','รายงานผลการทำงาน'],
+  ['entry','ลงข้อมูลเจ้าหน้าที่']
 ];
 // ===========================
 function $(s){return document.querySelector(s)}
@@ -811,14 +796,14 @@ each('.staffLink',function(a){a.href=SITE.staffUrl});
 var tl=$('#telLink');tl.textContent=SITE.phone;tl.href='tel:'+SITE.tel;
 $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SITE.hospital+' '+SITE.address);
 
-// ลิงก์ระบบรายงาน (คลิกการ์ดแล้วไปหน้านั้นโดยตรงหลังล็อกอิน)
+// ลิงก์ระบบรายงาน (ปุ่มเข้าสู่ระบบอย่างเดียว)
 function reportPageUrl(page){
   var u=SITE.reportUrl;
   if(!u)return '#';
   return u+(u.indexOf('?')<0?'?':'&')+'page='+encodeURIComponent(page);
 }
 each('.reportLink',function(a){a.href=SITE.reportUrl});
-each('.report-card',function(a){a.href=reportPageUrl(a.dataset.page)});
+each('.entryLink',function(a){a.href=reportPageUrl('entry')});
 
 // หน้าเปิด
 function enterSite(){

@@ -100,11 +100,46 @@ h3{color:var(--c2);margin:1.1em 0 .4em;font-size:1.06rem}
 .org .row .node{position:relative}
 .org .row .node:before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:#bcd9e2;transform:translateX(-50%)}
 
-/* สื่อ / หัตถการ */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-.chip{border:1px solid var(--line);background:#fff;color:var(--c2);border-radius:999px;padding:6px 13px;font-size:.86rem}
-.media-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 4px}
-.media-box{border:1.5px dashed #b9d6df;border-radius:12px;padding:18px 12px;text-align:center;background:#f8fcfd;color:var(--mut)}
+/* ศูนย์ความรู้: หัตถการ */
+.proc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.proc-tab{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--c2);
+  border-radius:999px;padding:8px 14px;font-size:.88rem;line-height:1.3;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+.proc-tab:hover{border-color:#9fd0dd;background:#f4fbfd}
+.proc-tab.on{background:var(--c2);border-color:var(--c2);color:#fff;box-shadow:0 6px 16px rgba(16,52,63,.18)}
+.proc-tab .cnt{font-size:.72rem;background:#e6f4f8;color:var(--c2);border-radius:999px;padding:1px 7px;min-width:20px;text-align:center}
+.proc-tab.on .cnt{background:rgba(255,255,255,.24);color:#fff}
+.proc-list{display:grid;gap:8px}
+.proc-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;
+  border-radius:12px;padding:12px 14px;color:inherit;cursor:pointer;
+  transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.proc-item:hover{border-color:#9fd0dd;background:#f7fcfd;transform:translateX(2px);box-shadow:0 4px 14px rgba(16,52,63,.06)}
+.proc-item .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e6f4f8;color:var(--c2);
+  font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+.proc-item .nm{flex:1;font-weight:600;color:var(--c2);line-height:1.45}
+.proc-item .arw{color:#9db4bc;font-size:1.2rem;line-height:1}
+.proc-empty{border:1.5px dashed #b9d6df;border-radius:12px;padding:22px 18px;text-align:center;color:var(--mut);background:#f8fcfd}
+.proc-empty b{color:var(--c2)}
+.proc-back{border:1px solid var(--line);background:#fff;color:var(--c2);border-radius:999px;padding:6px 14px;
+  font-size:.85rem;cursor:pointer;margin-bottom:12px;transition:background .18s,border-color .18s}
+.proc-back:hover{background:#f4fbfd;border-color:#9fd0dd}
+.proc-head{border-left:4px solid var(--c1);padding:2px 0 2px 13px;margin-bottom:16px}
+.proc-head h3{margin:.1em 0 .3em}
+.proc-head p{margin:.2em 0;color:var(--mut);font-size:.93rem}
+.proc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.proc-sec{background:#f8fcfd;border:1px solid #e2eef2;border-radius:12px;padding:14px 16px}
+.proc-sec h4{margin:0 0 8px;color:var(--c2);font-size:.98rem}
+.proc-sec ul{margin:0}
+.proc-sec li{margin:5px 0;font-size:.93rem}
+.proc-warn{background:#fff8f1;border-color:#f2ddc8;margin-top:14px}
+.proc-warn h4{color:#9a5b1d}
+.proc-media{margin-top:14px}
+.proc-media h4{margin:0 0 4px;color:var(--c2);font-size:.98rem}
+.media-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 4px}
+.media-box{display:block;text-decoration:none;border:1.5px dashed #b9d6df;border-radius:12px;padding:18px 12px;
+  text-align:center;background:#f8fcfd;color:var(--mut)}
+a.media-box{transition:border-color .18s,transform .18s,box-shadow .18s}
+a.media-box:hover{border-color:#7dbdcd;transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,52,63,.1)}
 .media-box .ico{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
 .media-box b{display:block;color:var(--c2);font-size:.9rem}
 .media-box small{font-size:.78rem}
@@ -275,88 +310,13 @@ footer span{opacity:.92}
         <h2>ศูนย์ความรู้</h2>
         <p class="note">เนื้อหาด้านล่างเป็นแนวทางทั่วไป ผู้ป่วยแต่ละรายอาจได้รับคำแนะนำแตกต่างกัน ควรปฏิบัติตามคำสั่งของแพทย์และทีมรักษา</p>
 
-        <div class="card">
-          <h3>การเตรียมตัวก่อนผ่าตัด</h3>
-          <p><b>1. การงดน้ำและงดอาหาร</b></p>
-          <ul class="list-clean">
-            <li>งดอาหารหนัก เช่น เนื้อสัตว์ ของทอด อย่างน้อย 8 ชั่วโมงก่อนผ่าตัด</li>
-            <li>อาหารเบา เช่น ขนมปัง นม อย่างน้อย 6 ชั่วโมง</li>
-            <li>น้ำใส เช่น น้ำเปล่า น้ำหวานใส ไม่มีฟอง อย่างน้อย 2 ชั่วโมง</li>
-          </ul>
-          <p class="note">หากแพทย์หรือวิสัญญีแพทย์นัดให้งดน้ำงดอาหารต่างจากนี้ ให้ปฏิบัติตามคำแนะนำของแพทย์เป็นหลัก</p>
-
-          <p><b>2. ยาที่ต้องแจ้งแพทย์</b></p>
-          <ul class="list-clean">
-            <li>ยาละลายลิ่มเลือด เช่น แอสไพริน วาร์ฟาริน โคลพิโดเกรล</li>
-            <li>ยารักษาเบาหวาน ทั้งแบบรับประทานและแบบฉีด</li>
-            <li>ยาความดัน ยาหัวใจ และยาพ่น</li>
-            <li>ยาสมุนไพร อาหารเสริม และวิตามิน</li>
-            <li>ยาที่เคยแพ้ หรือเคยมีอาการแพ้ยาและอาหาร</li>
-          </ul>
-          <p>ไม่ควรหยุดยาด้วยตนเองก่อนได้รับคำแนะนำจากแพทย์</p>
-
-          <p><b>3. สิ่งที่ควรนำมาในวันผ่าตัด</b></p>
-          <ul class="list-clean">
-            <li>บัตรประชาชน และสิทธิการรักษา</li>
-            <li>ใบส่งตัวและเอกสารนัดหมาย</li>
-            <li>ผลตรวจทางห้องปฏิบัติการ ฟิล์มเอกซเรย์ หรือผลตรวจเดิม</li>
-            <li>รายการยาที่รับประทานประจำ</li>
-          </ul>
-
-          <p><b>4. การเตรียมตัวในวันผ่าตัด</b></p>
-          <ul class="list-clean">
-            <li>อาบน้ำทำความสะอาดร่างกาย ไม่ทาโลชั่นหรือแป้งบริเวณที่จะผ่าตัด</li>
-            <li>ถอดเครื่องประดับ ฟันปลอม คอนแทคเลนส์ และเล็บปลอมออก</li>
-            <li>ไม่แต่งหน้าและไม่ทาเล็บ เพื่อให้แพทย์ติดตามอาการได้</li>
-            <li>แจ้งเจ้าหน้าที่ทันทีหากมีไข้ ไอ เจ็บคอ หรือรู้สึกไม่สบายก่อนผ่าตัด</li>
-            <li>ควรมีญาติหรือผู้ดูแลเดินทางมาด้วย</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>การดูแลตนเองหลังผ่าตัด</h3>
-          <p><b>1. การดูแลแผลผ่าตัด</b></p>
-          <ul class="list-clean">
-            <li>รักษาแผลให้แห้งและสะอาด ปฏิบัติตามคำแนะนำของแพทย์อย่างเคร่งครัด</li>
-            <li>สังเกตเลือดซึม บวม แดง ร้อน หรือมีหนองบริเวณแผล</li>
-            <li>งดแกะเกาหรือแคะแผล และงดให้แผลโดนน้ำจนกว่าแพทย์จะอนุญาต</li>
-            <li>มาตรวจตามนัดเพื่อดูแผลและตัดไหมตามกำหนด</li>
-          </ul>
-
-          <p><b>2. การรับประทานยาและการพักฟื้น</b></p>
-          <ul class="list-clean">
-            <li>รับประทานยาตามที่แพทย์สั่งให้ครบถ้วน</li>
-            <li>พักผ่อนให้เพียงพอ งดยกของหนักหรือออกกำลังกายตามคำแนะนำของแพทย์</li>
-            <li>หลังได้รับยาระงับความรู้สึก ควรงดขับรถและงานที่ต้องใช้สมาธิอย่างน้อย 24 ชั่วโมง</li>
-            <li>รับประทานอาหารที่มีประโยชน์และดื่มน้ำให้เพียงพอ</li>
-          </ul>
-
-          <p><b>3. อาการที่ควรกลับมาพบแพทย์ทันที</b></p>
-          <ul class="list-clean">
-            <li>ไข้สูงเกิน 38.5 องศาเซลเซียส หรือมีไข้ต่อเนื่อง</li>
-            <li>แผลมีเลือดออกมาก แผลแยก หรือมีหนอง</li>
-            <li>เจ็บหน้าอก หายใจลำบาก หรือใจสั่น</li>
-            <li>คลื่นไส้อาเจียนรุนแรง ปัสสาวะไม่ออก หรือปวดท้องรุนแรง</li>
-            <li>ชา อ่อนแรง หรือเคลื่อนไหวแขนขาผิดปกติ</li>
-          </ul>
-        </div>
-
-        <div class="card">
+        <div class="card" id="procBrowser">
           <h3>เนื้อหาตามหัตถการ</h3>
-          <p>เลือกประเภทหัตถการเพื่อดูคำแนะนำเฉพาะทาง (อยู่ระหว่างรวบรวมเนื้อหาและสื่อประกอบ)</p>
-          <div class="chips">
-            <span class="chip">ผ่าตัดทั่วไป</span>
-            <span class="chip">กระดูกและข้อ</span>
-            <span class="chip">สูติ–นรีเวช</span>
-            <span class="chip">ทางเดินอาหาร</span>
-            <span class="chip">อื่น ๆ</span>
-          </div>
-          <div class="media-row">
-            <div class="media-box"><span class="ico">🖼️</span><b>ภาพประกอบ</b><small>ภาพขั้นตอนการเตรียมตัว</small></div>
-            <div class="media-box"><span class="ico">📊</span><b>อินโฟกราฟิก</b><small>สรุปคำแนะนำแบบเข้าใจง่าย</small></div>
-            <div class="media-box"><span class="ico">▶️</span><b>วิดีโอ</b><small>คลิปสาธิตและคำแนะนำ</small></div>
-          </div>
-          <p class="note">พื้นที่นี้เตรียมไว้สำหรับภาพ อินโฟกราฟิก และวิดีโอของแต่ละหัตถการ เมื่อได้รับไฟล์สื่อจริงจะนำมาใส่ให้ครับ</p>
+          <p>เลือกหมวดหมู่ แล้วเลือกชื่อหัตถการเพื่อดูการเตรียมตัวก่อนผ่าตัด การดูแลตนเองหลังผ่าตัด และสื่อประกอบ</p>
+          <div class="proc-tabs" id="procTabs" role="tablist" aria-label="หมวดหมู่หัตถการ"></div>
+          <div id="procListWrap"></div>
+          <div id="procDetail" hidden></div>
+          <p class="note">เนื้อหาส่วนนี้เป็นฉบับร่างเพื่อให้ทีมวิชาการตรวจทาน ผู้ป่วยแต่ละรายอาจได้รับคำแนะนำแตกต่างกัน ควรปฏิบัติตามคำสั่งของแพทย์และทีมรักษาเป็นหลัก</p>
         </div>
       </section>
 
@@ -518,6 +478,331 @@ function newsHtml(list){
   });
 }
 newsHtml(NEWS).forEach(function(d){$('#newsHome').appendChild(d)});
+
+// ---------- ศูนย์ความรู้: เนื้อหาตามหัตถการ ----------
+var PROC_WARN = [
+  'ไข้สูงเกิน 38.5 องศาเซลเซียส หรือมีไข้ต่อเนื่อง',
+  'แผลมีเลือดออกมาก แผลแยก บวมแดงร้อน หรือมีหนอง',
+  'ปวดท้องรุนแรงขึ้น คลื่นไส้อาเจียนไม่หยุด หรือไม่ผายลม/ไม่ถ่ายอุจจาระ',
+  'หายใจลำบาก เจ็บหน้าอก ใจสั่น หรือเป็นลม',
+  'ปัสสาวะไม่ออก หรือปวดแสบขัดขณะปัสสาวะ',
+  'ชา อ่อนแรง หรือเคลื่อนไหวแขนขาผิดปกติ'
+];
+
+var PROC_GROUPS = [
+  {
+    key: 'minor',
+    name: 'ผ่าตัดเล็ก',
+    items: [
+      {
+        key: 'lipoma',
+        name: 'ผ่าตัดก้อนไขมันใต้ชั้นผิวหนัง',
+        pre: [
+          'แจ้งแพทย์หากมีโรคประจำตัว ใช้ยาประจำ หรือเคยแพ้ยา/ยาชา',
+          'งดน้ำงดอาหารตามที่ได้รับแจ้ง หากต้องรับยาสลบหรือยาสงบประสาท',
+          'อาบน้ำทำความสะอาด งดทาโลชั่น แป้ง หรือครีมบริเวณที่ผ่าตัด',
+          'งดแกะ บีบ หรือเจาะก้อนเอง และแจ้งหากก้อนบวมแดงหรือมีไข้',
+          'เตรียมเอกสารสิทธิ์การรักษาและให้ญาติมารับกลับ'
+        ],
+        post: [
+          'ประคบเย็นบริเวณแผลตามคำแนะนำ เพื่อลดบวมและช้ำ',
+          'ดูแลแผลให้แห้ง สังเกตเลือดซึมหรือหนอง และเปลี่ยนวัสดุปิดแผลตามนัด',
+          'รับประทานยาแก้ปวดหรือยาปฏิชีวนะตามที่แพทย์สั่งให้ครบ',
+          'งดแกะเกา งดแช่น้ำหรือถูสบู่บริเวณแผลจนกว่าแพทย์อนุญาต',
+          'มาตรวจตัดไหมและฟังผลชิ้นเนื้อตามนัด'
+        ]
+      },
+      {
+        key: 'cyst',
+        name: 'ผ่าตัดก้อนซีสต์',
+        pre: [
+          'แจ้งโรคประจำตัว ยาที่ใช้ และประวัติแพ้ยา/ยาชา',
+          'งดน้ำงดอาหารตามคำแนะนำ หากต้องใช้ยาสลบ',
+          'ทำความสะอาดผิวหนัง งดทาโลชั่นหรือเครื่องสำอางบริเวณก้อน',
+          'ห้ามบีบ เจาะ หรือใช้เข็มเจาะก้อนเอง เพราะเสี่ยงติดเชื้อ',
+          'แจ้งเจ้าหน้าที่หากก้อนบวม แดง ร้อน หรือมีไข้ก่อนผ่าตัด'
+        ],
+        post: [
+          'ดูแลแผลให้แห้งและสะอาด เปลี่ยนวัสดุปิดแผลตามคำแนะนำ',
+          'หากมีท่อระบาย ให้ดูแลและมาตรวจตามนัด ไม่ดึงหรือตัดเอง',
+          'รับประทานยาตามสั่ง และสังเกตการอักเสบติดเชื้อบริเวณแผล',
+          'งดแกะเกา งดแช่น้ำจนกว่าแผลจะหายดี',
+          'มาตรวจตามนัดเพื่อดูแผลและฟังผลชิ้นเนื้อ'
+        ]
+      },
+      {
+        key: 'wart',
+        name: 'จี้ตาปลา (จี้ไฟฟ้า)',
+        pre: [
+          'แจ้งประวัติแพ้ยา ผิวหนังอักเสบ หรือโรคประจำตัว',
+          'ทำความสะอาดบริเวณที่จี้ งดทาครีมหรือโลชั่น',
+          'แจ้งหากบริเวณที่จี้มีบาดแผลหรือการอักเสบ',
+          'สวมเสื้อผ้าที่ไม่รัดหรือเสียดสีบริเวณที่จี้',
+          'รับประทานอาหารและยาได้ตามปกติ หากแพทย์ไม่ได้สั่งเป็นอย่างอื่น'
+        ],
+        post: [
+          'รักษาแผลให้แห้ง งดแช่น้ำหรือขัดถูบริเวณที่จี้ตามคำแนะนำ',
+          'ทายาฆ่าเชื้อหรือยารักษาแผลตามที่แพทย์สั่ง',
+          'งดแกะ ลอก หรือตัดสะเก็ดออกเอง',
+          'สังเกตบวมแดง ร้อน มีหนอง หรือปวดมากขึ้น',
+          'กลับมาพบแพทย์หากเป็นซ้ำหรือแผลหายช้ากว่าที่คาด'
+        ]
+      }
+    ]
+  },
+  {
+    key: 'obgyn',
+    name: 'สูติ-นรีเวช',
+    items: [
+      {
+        key: 'cs',
+        name: 'ผ่าตัดคลอดบุตรทางหน้าท้อง (C/S)',
+        pre: [
+          'งดน้ำและงดอาหารตามเวลาที่ทีมแพทย์กำหนด (โดยทั่วไป 6–8 ชั่วโมง)',
+          'แจ้งประวัติแพ้ยา โรคประจำตัว และยาที่ใช้ โดยเฉพาะยาละลายลิ่มเลือด',
+          'เตรียมผลตรวจเลือด เอกสารสิทธิ์การรักษา และใบฝากครรภ์',
+          'อาบน้ำทำความสะอาด ถอดเครื่องประดับ เล็บปลอม และงดแต่งหน้า/ทาเล็บ',
+          'เตรียมของใช้ส่วนตัวสำหรับคุณแม่และทารก และให้ญาติมารอรับ',
+          'แจ้งเจ้าหน้าที่ทันทีหากมีไข้ เจ็บครรภ์ หรือน้ำเดินก่อนถึงวันนัด'
+        ],
+        post: [
+          'เริ่มลุกเดินหรือขยับตัวเร็วตามคำแนะนำ เพื่อลดลิ่มเลือดและช่วยให้ฟื้นตัวเร็ว',
+          'ดูแลแผลให้แห้ง สังเกตเลือดซึมและอาการบวมแดง',
+          'รับประทานยาแก้ปวดและยาตามสั่งอย่างสม่ำเสมอ',
+          'สังเกตน้ำคาวปลาและเลือดออกทางช่องคลอด หากมีกลิ่นผิดปกติหรือออกมากให้มาพบแพทย์',
+          'ดูแลการให้นมบุตรและปรึกษาเจ้าหน้าที่เมื่อเจ็บเต้านมหรือน้ำนมไม่ไหล',
+          'งดยกของหนักและงดขับรถตามคำแนะนำของแพทย์'
+        ],
+        warn: [
+          'ปวดศีรษะรุนแรง ตามัว หรือบวมที่ใบหน้าและขาอย่างรวดเร็ว'
+        ]
+      },
+      {
+        key: 'hyst',
+        name: 'ผ่าตัดมดลูกและรังไข่ 1 ข้างหรือทั้ง 2 ข้าง',
+        pre: [
+          'งดน้ำงดอาหารตามเวลาที่กำหนด',
+          'แจ้งโรคประจำตัว ประวัติแพ้ยา และยาละลายลิ่มเลือด',
+          'เตรียมผลตรวจ เอกสารสิทธิ์ และผลตรวจภายใน/อัลตราซาวด์เดิม',
+          'อาจต้องเตรียมลำไส้หรือสวนอุจจาระตามคำสั่งของแพทย์',
+          'อาบน้ำทำความสะอาดและถอดเครื่องประดับ',
+          'จัดญาติมารับกลับและเตรียมผู้ช่วยดูแลที่บ้าน'
+        ],
+        post: [
+          'ดูแลแผลและสายระบายตามคำแนะนำ มาตรวจตัดไหมตามนัด',
+          'รับประทานยาและยาแก้ปวดตามสั่ง',
+          'สังเกตเลือดออกทางช่องคลอด หากออกมากหรือมีกลิ่นผิดปกติให้มาพบแพทย์',
+          'งดยกของหนัก งดมีเพศสัมพันธ์ และงดว่ายน้ำตามระยะเวลาที่แพทย์กำหนด',
+          'ลุกเดินเบา ๆ เพื่อลดลิ่มเลือดและท้องอืด',
+          'มาตรวจติดตามผลชิ้นเนื้อตามนัด'
+        ]
+      },
+      {
+        key: 'ovcyst',
+        name: 'ผ่าตัดถุงน้ำรังไข่ 1 ข้างหรือ 2 ข้าง',
+        pre: [
+          'งดน้ำงดอาหารตามเวลาที่กำหนด',
+          'แจ้งโรคประจำตัว ประวัติแพ้ยา และยาที่ใช้ประจำ',
+          'เตรียมผลตรวจ เอกสารสิทธิ์ และผลอัลตราซาวด์เดิม',
+          'แจ้งแพทย์หากปวดท้องเฉียบพลัน อาเจียน หรือมีไข้ เพราะอาจเป็นภาวะแทรกซ้อนของถุงน้ำ',
+          'อาบน้ำทำความสะอาดและถอดเครื่องประดับ',
+          'จัดญาติมารับกลับและเตรียมผู้ช่วยดูแลที่บ้าน'
+        ],
+        post: [
+          'ดูแลแผลให้แห้งและสังเกตเลือดซึม',
+          'รับยาตามสั่งและยาแก้ปวดอย่างสม่ำเสมอ',
+          'สังเกตเลือดออกทางช่องคลอดหรือปวดท้องรุนแรงขึ้น',
+          'งดยกของหนักและออกกำลังกายหนักตามคำแนะนำ',
+          'มาตรวจตามนัดและฟังผลชิ้นเนื้อ'
+        ]
+      },
+      {
+        key: 'myoma',
+        name: 'ผ่าตัดก้อนเนื้องอกในกล้ามเนื้อมดลูก',
+        pre: [
+          'งดน้ำงดอาหารตามเวลา และอาจต้องเตรียมลำไส้ตามคำสั่ง',
+          'แจ้งประวัติแพ้ยา โรคประจำตัว และยาละลายลิ่มเลือด',
+          'แจ้งแพทย์หากยังต้องการมีบุตร เพื่อวางแผนการรักษาให้เหมาะสม',
+          'เตรียมผลตรวจ/อัลตราซาวด์เดิมและเอกสารสิทธิ์',
+          'จัดญาติมารับและเตรียมผู้ช่วยดูแลที่บ้าน'
+        ],
+        post: [
+          'ดูแลแผลและสายระบาย สังเกตเลือดซึม',
+          'รับยาแก้ปวดและยาตามสั่ง',
+          'สังเกตเลือดออกทางช่องคลอด ปวดท้องมากขึ้น หรือมีไข้',
+          'งดยกของหนักและงดมีเพศสัมพันธ์ตามคำแนะนำ',
+          'มาตรวจตามนัดและติดตามผลชิ้นเนื้อ',
+          'หากวางแผนมีบุตร ปรึกษาแพทย์เรื่องระยะเวลาที่เหมาะสมก่อนตั้งครรภ์'
+        ]
+      }
+    ]
+  },
+  {
+    key: 'general',
+    name: 'ศัลยกรรมทั่วไป',
+    items: [
+      {
+        key: 'append',
+        name: 'ผ่าตัดไส้ติ่ง',
+        pre: [
+          'งดน้ำและงดอาหารทันทีตามคำสั่งแพทย์',
+          'ห้ามประคบร้อนหรือรับประทานยาแก้ปวดเองก่อนพบแพทย์ เพราะอาจบดบังอาการ',
+          'แจ้งประวัติแพ้ยา โรคประจำตัว และยาที่ใช้ประจำ',
+          'เตรียมเอกสารสิทธิ์และให้ญาติมารอรับ',
+          'แจ้งเจ้าหน้าที่หากปวดท้องรุนแรงขึ้น มีไข้ หรืออาเจียน'
+        ],
+        post: [
+          'ลุกเดินเบา ๆ เร็วตามคำแนะนำ เพื่อลดท้องอืดและลิ่มเลือด',
+          'ดูแลแผลให้แห้ง สังเกตเลือดซึม บวมแดง หรือหนอง',
+          'เริ่มรับประทานอาหารอ่อนและน้ำตามที่แพทย์อนุญาต',
+          'รับยาแก้ปวด/ยาปฏิชีวนะตามสั่งให้ครบ',
+          'สังเกตไข้หรือปวดท้องมากขึ้น และมาตรวจตามนัด'
+        ],
+        warn: [
+          'ปวดท้องรุนแรง ท้องแข็ง หรือถ่ายอุจจาระเป็นเลือด'
+        ]
+      },
+      {
+        key: 'bowel',
+        name: 'ผ่าตัดลำไส้',
+        pre: [
+          'งดน้ำงดอาหารและเตรียมลำไส้ตามคำสั่ง (ยาระบายหรือสวนอุจจาระ)',
+          'แจ้งโรคประจำตัว ประวัติแพ้ยา และยาละลายลิ่มเลือด',
+          'แจ้งแพทย์เรื่องยาเบาหวานหรือยาที่ต้องปรับก่อนผ่าตัด',
+          'เตรียมผลตรวจเลือด/เอกสารสิทธิ์ และญาติมารอรับ',
+          'อาบน้ำทำความสะอาดตามคำแนะนำ'
+        ],
+        post: [
+          'เริ่มดื่มน้ำและรับประทานอาหารตามที่แพทย์อนุญาตเท่านั้น',
+          'ลุกเดินเบา ๆ เมื่อพร้อมเพื่อกระตุ้นการทำงานของลำไส้',
+          'ดูแลแผลและสายระบายตามคำแนะนำ',
+          'สังเกตการขับถ่ายลม/อุจจาระ และอาการท้องอืด',
+          'รับยาตามสั่งและมาตรวจตามนัด'
+        ],
+        warn: [
+          'ไม่ผายลมหรือไม่ถ่ายอุจจาระหลายวัน ร่วมกับท้องอืดและอาเจียน'
+        ]
+      },
+      {
+        key: 'gastric',
+        name: 'ผ่าตัดรักษากระเพาะทะลุ',
+        pre: [
+          'งดน้ำและงดอาหารทันที ห้ามรับประทานอาหารหรือดื่มน้ำเอง',
+          'ห้ามรับประทานยาแก้ปวดกลุ่ม NSAIDs หรือยาลดกรดเองก่อนพบแพทย์',
+          'แจ้งประวัติโรคกระเพาะ โรคประจำตัว ยาที่ใช้ และประวัติแพ้ยา',
+          'เตรียมเอกสารสิทธิ์และให้ญาติมารอรับ กรณีฉุกเฉินอาจต้องดำเนินการโดยเร็ว',
+          'แจ้งเจ้าหน้าที่หากปวดท้องรุนแรงขึ้น อาเจียน หรือมีไข้'
+        ],
+        post: [
+          'งดน้ำและอาหารจนกว่าแพทย์จะอนุญาต',
+          'ดูแลแผลผ่าตัดและสายระบายตามคำแนะนำ',
+          'รับยาลดกรด/ยาปฏิชีวนะตามสั่งให้ครบ',
+          'งดบุหรี่ แอลกอฮอล์ และอาหารที่ระคายเคืองกระเพาะ',
+          'สังเกตอาเจียนเป็นเลือด ถ่ายดำ หรือปวดท้องรุนแรง',
+          'มาตรวจตามนัดและปรับพฤติกรรมลดความเสี่ยงการเกิดซ้ำ'
+        ],
+        warn: [
+          'อาเจียนเป็นเลือด หรือถ่ายอุจจาระเป็นสีดำ'
+        ]
+      }
+    ]
+  },
+  {
+    key: 'endoscopy',
+    name: 'การส่องกล้องทางเดินอาหารและลำไส้',
+    items: []
+  }
+];
+
+var procGroupKey = PROC_GROUPS[0].key;
+
+function procFindGroup(key){
+  for(var i=0;i<PROC_GROUPS.length;i++){if(PROC_GROUPS[i].key===key)return PROC_GROUPS[i]}
+  return PROC_GROUPS[0];
+}
+function procFindItem(g,key){
+  for(var i=0;i<g.items.length;i++){if(g.items[i].key===key)return g.items[i]}
+  return null;
+}
+function procTabsHtml(){
+  return PROC_GROUPS.map(function(x){
+    return '<button type="button" role="tab" class="proc-tab'+(x.key===procGroupKey?' on':'')+'" data-g="'+x.key+'" aria-selected="'+(x.key===procGroupKey)+'">'
+      +'<span>'+x.name+'</span><span class="cnt">'+x.items.length+'</span></button>';
+  }).join('');
+}
+function scrollProc(){
+  var el=document.getElementById('procBrowser');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderProcList(){
+  var g=procFindGroup(procGroupKey);
+  var wrap=document.getElementById('procListWrap');
+  var detail=document.getElementById('procDetail');
+  if(!wrap)return;
+  detail.hidden=true;
+  wrap.hidden=false;
+  if(!g.items.length){
+    wrap.innerHTML='<div class="proc-empty"><b>'+g.name+'</b><br>ยังไม่มีรายการหัตถการในหมวดนี้ อยู่ระหว่างรวบรวมเนื้อหาและสื่อประกอบ</div>';
+    return;
+  }
+  wrap.innerHTML='<div class="proc-list">'+g.items.map(function(p,i){
+    return '<button type="button" class="proc-item" data-g="'+g.key+'" data-p="'+p.key+'">'
+      +'<span class="num">'+(i+1)+'</span><span class="nm">'+p.name+'</span><span class="arw" aria-hidden="true">›</span></button>';
+  }).join('')+'</div>';
+}
+function procMediaHtml(p){
+  var m=p.media||{};
+  function box(ico,label,url,openLabel){
+    if(url){
+      return '<a class="media-box" href="'+url+'" target="_blank" rel="noopener"><span class="ico">'+ico+'</span><b>'+label+'</b><small>'+openLabel+'</small></a>';
+    }
+    return '<div class="media-box"><span class="ico">'+ico+'</span><b>'+label+'</b><small>อยู่ระหว่างจัดทำ</small></div>';
+  }
+  return '<div class="proc-media"><h4>สื่อประกอบ</h4><div class="media-row">'
+    +box('🖼️','ภาพประกอบ',m.photo,'เปิดดูภาพ')
+    +box('📊','อินโฟกราฟิก',m.info,'เปิดดูอินโฟกราฟิก')
+    +box('▶️','วิดีโอ',m.video,'เปิดดูวิดีโอ')
+    +'</div></div>';
+}
+function renderProcDetail(gk,pk){
+  var g=procFindGroup(gk),p=procFindItem(g,pk),d=document.getElementById('procDetail');
+  if(!p){renderProcList();return}
+  var warn=PROC_WARN.concat(p.warn||[]);
+  d.innerHTML='<button type="button" class="proc-back" id="procBack">← กลับไปรายการหัตถการ</button>'
+    +'<div class="proc-head"><span class="tag">'+g.name+'</span><h3>'+p.name+'</h3></div>'
+    +'<div class="proc-cols">'
+    +'<div class="proc-sec"><h4>🧑‍⚕️ การเตรียมตัวก่อนผ่าตัด</h4><ul class="list-clean">'+p.pre.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'
+    +'<div class="proc-sec"><h4>🩹 การดูแลตนเองหลังผ่าตัด</h4><ul class="list-clean">'+p.post.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'
+    +'</div>'
+    +'<div class="proc-sec proc-warn"><h4>⚠️ อาการที่ควรกลับมาพบแพทย์ทันที</h4><ul class="list-clean">'+warn.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'
+    +procMediaHtml(p)
+    +'<p class="note" style="margin-top:14px">เนื้อหานี้เป็นฉบับร่างเพื่อให้ทีมวิชาการตรวจทาน ควรปฏิบัติตามคำแนะนำของแพทย์และทีมรักษาเป็นหลัก</p>';
+  document.getElementById('procListWrap').hidden=true;
+  d.hidden=false;
+  document.getElementById('procBack').onclick=function(){renderProcList();scrollProc()};
+  scrollProc();
+}
+function initProc(){
+  var tabs=document.getElementById('procTabs');
+  if(!tabs)return;
+  tabs.innerHTML=procTabsHtml();
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('.proc-tab');
+    if(!b)return;
+    procGroupKey=b.dataset.g;
+    tabs.innerHTML=procTabsHtml();
+    renderProcList();
+    scrollProc();
+  });
+  document.getElementById('procListWrap').addEventListener('click',function(e){
+    var b=e.target.closest('.proc-item');
+    if(!b)return;
+    renderProcDetail(b.dataset.g,b.dataset.p);
+  });
+  renderProcList();
+}
+initProc();
+
 
 // ลิงก์ระบบบุคลากร
 each('.staffLink',function(a){a.href=SITE.staffUrl});

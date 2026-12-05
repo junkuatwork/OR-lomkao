@@ -796,14 +796,14 @@ each('.staffLink',function(a){a.href=SITE.staffUrl});
 var tl=$('#telLink');tl.textContent=SITE.phone;tl.href='tel:'+SITE.tel;
 $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SITE.hospital+' '+SITE.address);
 
-// ลิงก์ระบบรายงาน (ปุ่มเข้าสู่ระบบอย่างเดียว)
-function reportPageUrl(page){
+// ลิงก์ระบบรายงาน (แยกโหมดรายงาน / ลงข้อมูล)
+function reportModeUrl(mode){
   var u=SITE.reportUrl;
   if(!u)return '#';
-  return u+(u.indexOf('?')<0?'?':'&')+'page='+encodeURIComponent(page);
+  return u+(u.indexOf('?')<0?'?':'&')+'mode='+encodeURIComponent(mode);
 }
-each('.reportLink',function(a){a.href=SITE.reportUrl});
-each('.entryLink',function(a){a.href=reportPageUrl('entry')});
+each('.reportLink',function(a){a.href=reportModeUrl('report')});
+each('.entryLink',function(a){a.href=reportModeUrl('entry')});
 
 // หน้าเปิด
 function enterSite(){

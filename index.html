@@ -360,31 +360,7 @@ footer span{opacity:.92}
         </div>
       </section>
 
-      <!-- ลงข้อมูลเจ้าหน้าที่ -->
-      <section class="page" id="entry">
-        <h2>การลงข้อมูล (สำหรับเจ้าหน้าที่)</h2>
-        <div class="card">
-          <p>สำหรับเจ้าหน้าที่ที่ได้รับอนุญาต ใช้ชื่อผู้ใช้และรหัสผ่านของระบบรายงาน</p>
-          <p class="note">หลังเข้าสู่ระบบแล้ว ระบบจะพาไปยังเมนูลงข้อมูลโดยตรง</p>
-          <a class="btn entryLink" target="_top">เข้าสู่ระบบเพื่อลงข้อมูล</a>
-        </div>
 
-        <div class="card">
-          <h3>เมนูลงข้อมูล</h3>
-          <ul class="static-list">
-            <li>ลงข้อมูลเจ้าหน้าที่ / ยอดผู้ป่วย</li>
-            <li>บันทึกอุณหภูมิ</li>
-            <li>Stock OR</li>
-            <li>เบิกค่าตอบแทนนอกเวลา</li>
-          </ul>
-        </div>
-
-        <div class="card admin-note">
-          <b>สำหรับผู้ดูแลระบบ</b>
-          <p>เพิ่ม/แก้ไขผู้ใช้และกำหนดสิทธิ์ได้ที่เมนู <b>จัดการผู้ใช้</b> ภายในระบบรายงาน (เห็นเฉพาะบัญชี admin) รองรับผู้ดูแลมากกว่า 1 คน</p>
-          <p class="note">บัญชีของระบบรายงานเป็นชื่อผู้ใช้/รหัสผ่าน แยกจากบัญชี Google ที่ใช้ดาวน์โหลดเอกสาร</p>
-        </div>
-      </section>
 
     </main>
 
@@ -425,8 +401,7 @@ var PAGES = [
   ['knowledge','ศูนย์ความรู้'],
   ['contact','ติดต่อเรา'],
   ['download','ดาวน์โหลดเอกสาร'],
-  ['reports','รายงานผลการทำงาน'],
-  ['entry','ลงข้อมูลเจ้าหน้าที่']
+  ['reports','รายงานผลการทำงาน']
 ];
 // ===========================
 function $(s){return document.querySelector(s)}
@@ -796,14 +771,13 @@ each('.staffLink',function(a){a.href=SITE.staffUrl});
 var tl=$('#telLink');tl.textContent=SITE.phone;tl.href='tel:'+SITE.tel;
 $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SITE.hospital+' '+SITE.address);
 
-// ลิงก์ระบบรายงาน (แยกโหมดรายงาน / ลงข้อมูล)
+// ลิงก์ระบบรายงาน (ปุ่มบนเว็บสาธารณะพาไปโหมดรายงานเท่านั้น)
 function reportModeUrl(mode){
   var u=SITE.reportUrl;
   if(!u)return '#';
   return u+(u.indexOf('?')<0?'?':'&')+'mode='+encodeURIComponent(mode);
 }
 each('.reportLink',function(a){a.href=reportModeUrl('report')});
-each('.entryLink',function(a){a.href=reportModeUrl('entry')});
 
 // หน้าเปิด
 function enterSite(){

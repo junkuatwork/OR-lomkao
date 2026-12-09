@@ -216,7 +216,6 @@ footer span{opacity:.92}
     </div>
     <nav id="nav" aria-label="เมนูหลัก"></nav>
     <div class="side-foot">
-      <div data-b="address"></div>
       <div>โทร. <span data-b="phone"></span></div>
       <div>เวลาทำการ <span data-b="hours"></span></div>
     </div>
@@ -382,7 +381,6 @@ footer span{opacity:.92}
     <footer>
       <div class="in">
         <span><span data-b="unit"></span> <span data-b="hospital"></span></span>
-        <span><span data-b="address"></span></span>
         <span>โทร. <span data-b="phone"></span></span>
         <span>เวลาทำการ <span data-b="hours"></span></span>
         <span>ปรับปรุงล่าสุด <span data-b="updated"></span></span>
@@ -912,10 +910,30 @@ initProc();
 
 
 // ---------- ลิงก์ระบบ/ข้อมูลติดต่อ ----------
+// แปลงเบอร์เป็นลิงก์ tel: (รองรับ "ต่อ" และแก้กรณีชีตจัดรูปแบบตัวเลขจนเติม comma)
+function telUri(){
+  var tel=String(SITE.tel||'').trim();
+  var phone=String(SITE.phone||'').trim();
+  var compact=tel.replace(/\s/g,'');
+  var grouped=/^\d{1,3}(?:,\d{3})+(?:,\d+)?$/.test(compact);
+  if(!tel||grouped){
+    var ext='';
+    var p=phone;
+    var m=p.match(/(?:ต่อ|ext\.?|#)\s*(\d{1,6})/i);
+    if(m){ext=m[1];p=p.slice(0,m.index)}
+    var digits=p.replace(/[^\d+]/g,'');
+    if(digits)return digits+(ext?','+ext:'');
+  }
+  return tel.replace(/[^\d+*#,]/g,'');
+}
 function linkSystem(){
   each('.staffLink',function(a){a.href=SITE.staffUrl||'#'});
   var tl=$('#telLink');
-  if(tl){tl.textContent=SITE.phone||'';tl.href='tel:'+(SITE.tel||'')}
+  if(tl){
+    tl.textContent=SITE.phone||'';
+    var t=telUri();
+    if(t)tl.href='tel:'+t;
+  }
   var ml=$('#mapLink');
   if(ml)ml.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((SITE.hospital||'')+' '+(SITE.address||''));
   each('.reportLink',function(a){a.href=reportModeUrl('report')});

@@ -99,6 +99,8 @@ h3{color:var(--c2);margin:1.1em 0 .4em;font-size:1.06rem}
 .org .row:before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:#bcd9e2}
 .org .row .node{position:relative}
 .org .row .node:before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:#bcd9e2;transform:translateX(-50%)}
+.org-img{display:block;max-width:100%;height:auto;margin:6px auto 10px;padding:6px;background:#fff;
+  border:1px solid var(--line);border-radius:12px}
 
 /* ศูนย์ความรู้: หัตถการ */
 .proc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
@@ -143,6 +145,15 @@ a.media-box:hover{border-color:#7dbdcd;transform:translateY(-2px);box-shadow:0 8
 .media-box .ico{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
 .media-box b{display:block;color:var(--c2);font-size:.9rem}
 .media-box small{font-size:.78rem}
+/* รูปข่าวและสื่อที่โหลดจากหลังบ้าน */
+.news-img{display:block;width:100%;max-height:300px;object-fit:cover;border:1px solid var(--line);border-radius:10px;
+  margin-bottom:10px;background:#eef7fa}
+.media-box.has-img{padding:10px}
+.media-box .media-thumb{display:block;width:100%;height:120px;object-fit:cover;border-radius:8px;
+  margin-bottom:8px;background:#e8f2f5}
+.video-wrap{position:relative;padding-top:56.25%;margin-top:12px;border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 /* รายงาน */
 .static-list{display:grid;gap:6px;margin:12px 0 4px;padding:0;list-style:none}
@@ -183,7 +194,7 @@ footer span{opacity:.92}
 <div class="welcome" id="welcome">
   <div class="welcome-wrap">
     <div class="welcome-card">
-      <div class="hello">ยินดีต้อนรับ</div>
+      <div class="hello" data-c="welcome.hello">ยินดีต้อนรับ</div>
       <h1 data-b="unit"></h1>
       <p data-b="hospital"></p>
       <p class="province">จ.เพชรบูรณ์</p>
@@ -218,9 +229,9 @@ footer span{opacity:.92}
       <section class="page" id="home">
         <div class="hero">
           <h2>ยินดีต้อนรับ</h2>
-          <p class="slogan">ปลอดภัย มาตรฐาน ใส่ใจทุกขั้นตอนการผ่าตัด</p>
-          <p>ยินดีต้อนรับสู่เว็บไซต์ <span data-b="unit"></span> <span data-b="hospital"></span> เราให้บริการผ่าตัดและการระงับความรู้สึกโดยทีมศัลยแพทย์ วิสัญญีแพทย์ และพยาบาลวิชาชีพ ด้วยความมุ่งมั่นให้ผู้ป่วยปลอดภัยในทุกขั้นตอน ตั้งแต่การเตรียมตัวก่อนผ่าตัดจนถึงการดูแลหลังผ่าตัด</p>
-          <p>ผู้รับบริการสามารถศึกษาคู่มือการเตรียมตัวและการปฏิบัติตัวได้จากเมนู <b>ศูนย์ความรู้</b> และติดต่อสอบถามเจ้าหน้าที่ได้ที่เมนู <b>ติดต่อเรา</b></p>
+          <p class="slogan" data-c="home.slogan">ปลอดภัย มาตรฐาน ใส่ใจทุกขั้นตอนการผ่าตัด</p>
+          <p data-c="home.intro1">ยินดีต้อนรับสู่เว็บไซต์ <span data-b="unit"></span> <span data-b="hospital"></span> เราให้บริการผ่าตัดและการระงับความรู้สึกโดยทีมศัลยแพทย์ วิสัญญีแพทย์ และพยาบาลวิชาชีพ ด้วยความมุ่งมั่นให้ผู้ป่วยปลอดภัยในทุกขั้นตอน ตั้งแต่การเตรียมตัวก่อนผ่าตัดจนถึงการดูแลหลังผ่าตัด</p>
+          <p data-c="home.intro2">ผู้รับบริการสามารถศึกษาคู่มือการเตรียมตัวและการปฏิบัติตัวได้จากเมนู <b>ศูนย์ความรู้</b> และติดต่อสอบถามเจ้าหน้าที่ได้ที่เมนู <b>ติดต่อเรา</b></p>
         </div>
 
         <h2>ข่าวและกิจกรรม</h2>
@@ -233,12 +244,12 @@ footer span{opacity:.92}
 
         <div class="card">
           <h3>วิสัยทัศน์</h3>
-          <p>เป็นหน่วยงานที่ให้บริการผ่าตัดและระงับความรู้สึกอย่างมีคุณภาพ ปลอดภัย ได้มาตรฐาน และเป็นที่ไว้วางใจของผู้รับบริการ</p>
+          <p data-c="about.vision">เป็นหน่วยงานที่ให้บริการผ่าตัดและระงับความรู้สึกอย่างมีคุณภาพ ปลอดภัย ได้มาตรฐาน และเป็นที่ไว้วางใจของผู้รับบริการ</p>
         </div>
 
         <div class="card">
           <h3>พันธกิจ</h3>
-          <ul class="list-clean">
+          <ul class="list-clean" data-c-list="about.mission">
             <li>ให้บริการผ่าตัดและระงับความรู้สึกที่มีคุณภาพ ปลอดภัย ตามมาตรฐานวิชาชีพ</li>
             <li>พัฒนาคุณภาพและความปลอดภัยของผู้ป่วยอย่างต่อเนื่อง</li>
             <li>พัฒนาศักยภาพบุคลากรและนำเทคโนโลยีที่เหมาะสมมาใช้</li>
@@ -250,7 +261,7 @@ footer span{opacity:.92}
         <div class="card">
           <h3>โครงสร้างองค์กรและผู้บริหาร</h3>
           <p>หน่วยงานประกอบด้วยทีมสหสาขาวิชาชีพที่ทำงานร่วมกัน โดยมีโครงสร้างและตำแหน่งดังนี้</p>
-          <div class="org">
+          <div class="org" id="orgChart">
             <div class="node head">หัวหน้าหน่วยงาน<small>ห้องผ่าตัดและวิสัญญี</small></div>
             <div class="stem"></div>
             <div class="row">
@@ -260,13 +271,17 @@ footer span{opacity:.92}
               <div class="node">ผู้ช่วยเหลือคนไข้<small>และเจ้าหน้าที่สนับสนุน</small></div>
             </div>
           </div>
-          <p class="note">แผนผังนี้แสดงตำแหน่งและสายการบังคับบัญชาเบื้องต้น รายชื่อผู้บริหารและแผนผังฉบับสมบูรณ์สามารถสอบถามได้ที่หน่วยงาน</p>
+          <div id="orgMedia" hidden>
+            <a id="orgImageLink" target="_blank" rel="noopener" hidden><img id="orgImage" class="org-img" alt="แผนผังโครงสร้างองค์กรและผู้บริหาร"></a>
+            <ul class="list-clean" id="orgList" data-c-list="about.orgList"></ul>
+          </div>
+          <p class="note" data-c="about.orgNote">แผนผังนี้แสดงตำแหน่งและสายการบังคับบัญชาเบื้องต้น รายชื่อผู้บริหารและแผนผังฉบับสมบูรณ์สามารถสอบถามได้ที่หน่วยงาน</p>
         </div>
 
         <div class="card">
           <h3>มาตรฐานและคุณภาพการบริการ</h3>
-          <p>หน่วยงานดำเนินงานโดยยึดมาตรฐานความปลอดภัยของผู้ป่วย (Patient Safety Goals) และพัฒนาคุณภาพอย่างต่อเนื่อง เช่น</p>
-          <ul class="list-clean">
+          <p data-c="about.qualityIntro">หน่วยงานดำเนินงานโดยยึดมาตรฐานความปลอดภัยของผู้ป่วย (Patient Safety Goals) และพัฒนาคุณภาพอย่างต่อเนื่อง เช่น</p>
+          <ul class="list-clean" data-c-list="about.quality">
             <li>การระบุตัวผู้ป่วยและการทำ Time Out ก่อนเริ่มผ่าตัด</li>
             <li>การป้องกันการติดเชื้อบริเวณแผลผ่าตัด</li>
             <li>การบริหารยาและสารน้ำอย่างปลอดภัย</li>
@@ -287,7 +302,7 @@ footer span{opacity:.92}
 
         <div class="card">
           <h3>ขอบเขตการให้บริการ</h3>
-          <ul class="list-clean">
+          <ul class="list-clean" data-c-list="services.scope">
             <li>ผ่าตัดผู้ป่วยนอก ผู้ป่วยใน และรับส่งต่อผู้ป่วย</li>
             <li>ผ่าตัดตามแผนและผ่าตัดฉุกเฉิน</li>
             <li>ระงับความรู้สึกแบบทั่วไป (General anesthesia)</li>
@@ -297,14 +312,14 @@ footer span{opacity:.92}
             <li>ดูแลผู้ป่วยในห้องพักฟื้นหลังผ่าตัด (PACU)</li>
             <li>ให้คำปรึกษาการระงับความรู้สึกสำหรับผู้ป่วยเฉพาะราย</li>
           </ul>
-          <p class="note">ประเภทการผ่าตัดขึ้นอยู่กับสาขาที่โรงพยาบาลเปิดให้บริการ สอบถามเพิ่มเติมได้ที่หน่วยงาน</p>
+          <p class="note" data-c="services.scopeNote">ประเภทการผ่าตัดขึ้นอยู่กับสาขาที่โรงพยาบาลเปิดให้บริการ สอบถามเพิ่มเติมได้ที่หน่วยงาน</p>
         </div>
       </section>
 
       <!-- ศูนย์ความรู้ -->
       <section class="page" id="knowledge">
         <h2>ศูนย์ความรู้</h2>
-        <p class="note">เนื้อหาด้านล่างเป็นแนวทางทั่วไป ผู้ป่วยแต่ละรายอาจได้รับคำแนะนำแตกต่างกัน ควรปฏิบัติตามคำสั่งของแพทย์และทีมรักษา</p>
+        <p class="note" data-c="knowledge.note">เนื้อหาด้านล่างเป็นแนวทางทั่วไป ผู้ป่วยแต่ละรายอาจได้รับคำแนะนำแตกต่างกัน ควรปฏิบัติตามคำสั่งของแพทย์และทีมรักษา</p>
 
         <div class="card" id="procBrowser">
           <h3>เนื้อหาตามหัตถการ</h3>
@@ -312,7 +327,7 @@ footer span{opacity:.92}
           <div class="proc-tabs" id="procTabs" role="tablist" aria-label="หมวดหมู่หัตถการ"></div>
           <div id="procListWrap"></div>
           <div id="procDetail" hidden></div>
-          <p class="note">เนื้อหาส่วนนี้เป็นฉบับร่างเพื่อให้ทีมวิชาการตรวจทาน ผู้ป่วยแต่ละรายอาจได้รับคำแนะนำแตกต่างกัน ควรปฏิบัติตามคำสั่งของแพทย์และทีมรักษาเป็นหลัก</p>
+          <p class="note" data-c="knowledge.footNote">เนื้อหาส่วนนี้เป็นฉบับร่างเพื่อให้ทีมวิชาการตรวจทาน ผู้ป่วยแต่ละรายอาจได้รับคำแนะนำแตกต่างกัน ควรปฏิบัติตามคำสั่งของแพทย์และทีมรักษาเป็นหลัก</p>
         </div>
       </section>
 
@@ -331,8 +346,8 @@ footer span{opacity:.92}
       <section class="page" id="download">
         <h2>ดาวน์โหลดเอกสาร</h2>
         <div class="card">
-          <p>เอกสารทางวิชาการสำหรับบุคลากรโรงพยาบาล (CNPG, WI และแบบฟอร์ม) เปิดดูผ่านโฟลเดอร์ Google Drive ของงานห้องผ่าตัดและวิสัญญี</p>
-          <p class="note">ต้องเข้าสู่ระบบด้วยบัญชี Google ที่ได้รับสิทธิ์แชร์โฟลเดอร์เท่านั้น หากเปิดแล้วขึ้น "ขอสิทธิ์เข้าถึง" กรุณาติดต่อผู้ดูแลระบบ</p>
+          <p data-c="download.intro">เอกสารทางวิชาการสำหรับบุคลากรโรงพยาบาล (CNPG, WI และแบบฟอร์ม) เปิดดูผ่านโฟลเดอร์ Google Drive ของงานห้องผ่าตัดและวิสัญญี</p>
+          <p class="note" data-c="download.note">ต้องเข้าสู่ระบบด้วยบัญชี Google ที่ได้รับสิทธิ์แชร์โฟลเดอร์เท่านั้น หากเปิดแล้วขึ้น "ขอสิทธิ์เข้าถึง" กรุณาติดต่อผู้ดูแลระบบ</p>
           <a class="btn staffLink" target="_blank" rel="noopener">เปิดโฟลเดอร์เอกสาร (Google Drive)</a>
         </div>
       </section>
@@ -341,15 +356,15 @@ footer span{opacity:.92}
       <section class="page" id="reports">
         <h2>รายงานผลการทำงาน</h2>
         <div class="card">
-          <p>ระบบรายงานสำหรับบุคลากรและผู้บริหารหน่วยงาน ใช้ชื่อผู้ใช้และรหัสผ่านที่ผู้ดูแลระบบกำหนด (แยกจากระบบดาวน์โหลดเอกสาร)</p>
-          <p class="note">ข้อมูลรายงานเป็นข้อมูลภายใน ห้ามเผยแพร่ต่อสาธารณะ — ระบบนี้ไม่มีชื่อหรือ HN ผู้ป่วย</p>
+          <p data-c="reports.intro">ระบบรายงานสำหรับบุคลากรและผู้บริหารหน่วยงาน ใช้ชื่อผู้ใช้และรหัสผ่านที่ผู้ดูแลระบบกำหนด (แยกจากระบบดาวน์โหลดเอกสาร)</p>
+          <p class="note" data-c="reports.note">ข้อมูลรายงานเป็นข้อมูลภายใน ห้ามเผยแพร่ต่อสาธารณะ — ระบบนี้ไม่มีชื่อหรือ HN ผู้ป่วย</p>
           <a class="btn reportLink" target="_top">เข้าสู่ระบบรายงาน</a>
         </div>
 
         <div class="card">
           <h3>รายการรายงาน</h3>
           <p>รายงานที่เปิดดูได้หลังเข้าสู่ระบบ</p>
-          <ul class="static-list">
+          <ul class="static-list" data-c-list="reports.list">
             <li>Dashboard OR</li>
             <li>Dashboard Hospital Staff</li>
             <li>Operations</li>
@@ -377,7 +392,14 @@ footer span{opacity:.92}
 </div>
 
 <script>
-// ===== แก้ข้อมูลตรงนี้ =====
+// ===== เชื่อมต่อหลังบ้าน Google Sheet (ไม่บังคับ) =====
+// วาง URL ของ Apps Script Web App ที่ลงท้ายด้วย /exec ระหว่างเครื่องหมายคำพูด
+// ตัวอย่าง: var CONTENT_API_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
+// ถ้าเว้นว่าง เว็บจะใช้ข้อมูลสำรองที่ฝังอยู่ในไฟล์นี้ (เว็บยังใช้งานได้ปกติ)
+var CONTENT_API_URL = 'https://script.google.com/macros/s/AKfycbwPf22NGNpdn1YBE9rcY2NkbpP3VYjYk4URGhmppVzpAI0LTHBWeoEbMF9vL87BrRA_/exec';
+
+// ===== ข้อมูลสำรอง (ใช้เมื่อยังไม่เชื่อมหลังบ้าน หรือโหลดไม่สำเร็จ) =====
+var CONTENT = {}; // ข้อความจากแท็บ content ในชีต
 var SITE = {
   unit: 'งานห้องผ่าตัดและวิสัญญี',
   hospital: 'โรงพยาบาลสมเด็จพระยุพราชหล่มเก่า',
@@ -386,6 +408,7 @@ var SITE = {
   tel: '056709555,121',
   hours: '8.00 - 16.00 น. วันเวลาราชการ หยุดเสาร์-อาทิตย์และวันหยุดนักขัตฤกษ์',
   updated: 'ธันวาคม 2569',
+  logoUrl: '',
   staffUrl: 'https://drive.google.com/drive/folders/153CH0HAU1rpbgebCT26XNNabGB7V6F3s',
   reportUrl: 'https://script.google.com/macros/s/AKfycbyhMO9K0rdtSOrOABN6BvefCvtgZdCedLj3lRTQAhMFsloBR_aJLyF0UG3yIDUIwNM_/exec'
 };
@@ -414,8 +437,92 @@ function go(id,anchor){
   if(t){t.scrollIntoView({behavior:'smooth'})}else{window.scrollTo(0,0)}
 }
 
-each('[data-b]',function(e){e.textContent=SITE[e.dataset.b]});
-document.title=SITE.unit+' '+SITE.hospital;
+// ---------- ตัวช่วยทั่วไป ----------
+function esc(v){
+  return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function safeUrl(u){
+  var s=String(u==null?'':u).trim();
+  if(!s)return '';
+  if(/^\s*javascript:/i.test(s))return '';
+  return s;
+}
+function fillSite(s){
+  return String(s).replace(/\{(unit|hospital|address|phone|tel|hours|updated)\}/g,function(m,k){return SITE[k]||''});
+}
+function contentValue(key){
+  if(!Object.prototype.hasOwnProperty.call(CONTENT,key))return null;
+  return fillSite(CONTENT[key]);
+}
+function applyTexts(){
+  each('[data-c]',function(e){
+    var v=contentValue(e.dataset.c);
+    if(v!=null)e.textContent=v;
+  });
+  each('[data-c-list]',function(e){
+    var v=contentValue(e.dataset.cList);
+    if(v==null)return;
+    var items=String(v).replace(/\r\n?/g,'\n').split('\n').map(function(x){
+      return x.replace(/^\s*[-•*]\s*/,'').trim();
+    }).filter(function(x){return x});
+    e.innerHTML=items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+  });
+}
+
+// ข่าวหน้าแรก
+function renderNews(){
+  var host=document.getElementById('newsHome');
+  if(!host)return;
+  if(!NEWS.length){
+    host.innerHTML='<div class="card"><p style="margin:0;color:var(--mut)">ยังไม่มีข่าวประกาศในขณะนี้</p></div>';
+    return;
+  }
+  host.innerHTML=NEWS.map(function(n){
+    var img=safeUrl(n.image);
+    var link=safeUrl(n.link);
+    return '<div class="card">'
+      +(img?'<img class="news-img" src="'+esc(img)+'" alt="'+esc(n.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')
+      +(n.date?'<div class="news-date">'+esc(n.date)+'</div>':'')
+      +'<b>'+esc(n.title)+'</b>'
+      +(n.text?'<p style="margin:4px 0 0">'+esc(n.text).replace(/\n/g,'<br>')+'</p>':'')
+      +(link?'<p style="margin:8px 0 0"><a href="'+esc(link)+'" target="_blank" rel="noopener">อ่านเพิ่มเติม →</a></p>':'')
+      +'</div>';
+  }).join('');
+}
+
+// ใช้ข้อมูลที่โหลดจากหลังบ้าน (หรือข้อมูลสำรอง) วาดหน้าเว็บใหม่ทั้งหมด
+function applySite(){
+  each('[data-b]',function(e){e.textContent=SITE[e.dataset.b]||''});
+  var logo=document.querySelector('.side-brand img');
+  if(logo&&SITE.logoUrl)logo.src=SITE.logoUrl;
+  document.title=(SITE.unit||'')+' '+(SITE.hospital||'');
+  applyTexts();
+  renderOrg();
+  renderNews();
+  refreshProc();
+  linkSystem();
+}
+
+// แผนผัง/รายชื่อผู้บริหารจากหลังบ้าน (ถ้ามี)
+function renderOrg(){
+  var wrap=document.getElementById('orgMedia');
+  var chart=document.getElementById('orgChart');
+  if(!wrap)return;
+  var url=safeUrl(contentValue('about.orgImage'));
+  var link=document.getElementById('orgImageLink');
+  var img=document.getElementById('orgImage');
+  var list=document.getElementById('orgList');
+  var hasList=!!(list&&list.children.length);
+  if(url&&link&&img){
+    img.src=url;link.href=url;link.hidden=false;
+  }else if(link){
+    link.hidden=true;
+  }
+  wrap.hidden=!(url||hasList);
+  if(chart)chart.style.display=url?'none':'';
+}
 
 // เมนูด้านซ้าย
 PAGES.forEach(function(p){
@@ -427,17 +534,7 @@ PAGES.forEach(function(p){
   $('#nav').appendChild(b);
 });
 
-// ข่าวหน้าแรก
-function newsHtml(list){
-  return list.map(function(n){
-    var d=document.createElement('div');d.className='card';
-    var a=document.createElement('div');a.className='news-date';a.textContent=n.date;
-    var t=document.createElement('b');t.textContent=n.title;
-    var p=document.createElement('p');p.textContent=n.text;p.style.margin='4px 0 0';
-    d.appendChild(a);d.appendChild(t);d.appendChild(p);return d;
-  });
-}
-newsHtml(NEWS).forEach(function(d){$('#newsHome').appendChild(d)});
+// ข่าวหน้าแรก (ฟังก์ชัน renderNews อยู่ด้านบน)
 
 // ---------- ศูนย์ความรู้: เนื้อหาตามหัตถการ ----------
 var PROC_WARN = [
@@ -674,11 +771,12 @@ var PROC_GROUPS = [
   }
 ];
 
-var procGroupKey = PROC_GROUPS[0].key;
+var procGroupKey = PROC_GROUPS.length ? PROC_GROUPS[0].key : '';
+var procEventsBound = false;
 
 function procFindGroup(key){
   for(var i=0;i<PROC_GROUPS.length;i++){if(PROC_GROUPS[i].key===key)return PROC_GROUPS[i]}
-  return PROC_GROUPS[0];
+  return PROC_GROUPS[0]||null;
 }
 function procFindItem(g,key){
   for(var i=0;i<g.items.length;i++){if(g.items[i].key===key)return g.items[i]}
@@ -686,8 +784,8 @@ function procFindItem(g,key){
 }
 function procTabsHtml(){
   return PROC_GROUPS.map(function(x){
-    return '<button type="button" role="tab" class="proc-tab'+(x.key===procGroupKey?' on':'')+'" data-g="'+x.key+'" aria-selected="'+(x.key===procGroupKey)+'">'
-      +'<span>'+x.name+'</span><span class="cnt">'+x.items.length+'</span></button>';
+    return '<button type="button" role="tab" class="proc-tab'+(x.key===procGroupKey?' on':'')+'" data-g="'+esc(x.key)+'" aria-selected="'+(x.key===procGroupKey)+'">'
+      +'<span>'+esc(x.name)+'</span><span class="cnt">'+x.items.length+'</span></button>';
   }).join('');
 }
 function scrollProc(){
@@ -698,86 +796,212 @@ function renderProcList(){
   var g=procFindGroup(procGroupKey);
   var wrap=document.getElementById('procListWrap');
   var detail=document.getElementById('procDetail');
-  if(!wrap)return;
+  if(!wrap||!detail)return;
   detail.hidden=true;
   wrap.hidden=false;
+  if(!g){
+    wrap.innerHTML='<div class="proc-empty">ยังไม่มีข้อมูลหมวดหัตถการ</div>';
+    return;
+  }
+  procGroupKey=g.key;
   if(!g.items.length){
-    wrap.innerHTML='<div class="proc-empty"><b>'+g.name+'</b><br>ยังไม่มีรายการหัตถการในหมวดนี้ อยู่ระหว่างรวบรวมเนื้อหาและสื่อประกอบ</div>';
+    wrap.innerHTML='<div class="proc-empty"><b>'+esc(g.name)+'</b><br>ยังไม่มีรายการหัตถการในหมวดนี้ อยู่ระหว่างรวบรวมเนื้อหาและสื่อประกอบ</div>';
     return;
   }
   wrap.innerHTML='<div class="proc-list">'+g.items.map(function(p,i){
-    return '<button type="button" class="proc-item" data-g="'+g.key+'" data-p="'+p.key+'">'
-      +'<span class="num">'+(i+1)+'</span><span class="nm">'+p.name+'</span><span class="arw" aria-hidden="true">›</span></button>';
+    return '<button type="button" class="proc-item" data-g="'+esc(g.key)+'" data-p="'+esc(p.key)+'">'
+      +'<span class="num">'+(i+1)+'</span><span class="nm">'+esc(p.name)+'</span><span class="arw" aria-hidden="true">›</span></button>';
   }).join('')+'</div>';
+}
+// แปลงลิงก์ Google Drive/รูปภาพ/วิดีโอ ให้แสดงบนเว็บได้
+function driveId(u){
+  var s=String(u||'');
+  var m=s.match(/\/d\/([A-Za-z0-9_-]{10,})/)||s.match(/[?&]id=([A-Za-z0-9_-]{10,})/);
+  return m?m[1]:'';
+}
+function imageSrc(u){
+  var s=safeUrl(u);
+  if(!s)return '';
+  var id=driveId(s);
+  if(id)return 'https://drive.google.com/thumbnail?id='+id+'&sz=w1600';
+  if(/\.(png|jpe?g|gif|webp|avif|svg)(\?|#|$)/i.test(s))return s;
+  return '';
+}
+function videoEmbed(u){
+  var s=safeUrl(u);
+  if(!s)return '';
+  var yt=s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if(yt)return 'https://www.youtube.com/embed/'+yt[1]+'?rel=0';
+  if(/drive\.google\.com/.test(s)){
+    var id=driveId(s);
+    if(id)return 'https://drive.google.com/file/d/'+id+'/preview';
+  }
+  return '';
 }
 function procMediaHtml(p){
   var m=p.media||{};
   function box(ico,label,url,openLabel){
-    if(url){
-      return '<a class="media-box" href="'+url+'" target="_blank" rel="noopener"><span class="ico">'+ico+'</span><b>'+label+'</b><small>'+openLabel+'</small></a>';
+    var u=safeUrl(url);
+    if(!u){
+      return '<div class="media-box"><span class="ico">'+ico+'</span><b>'+label+'</b><small>อยู่ระหว่างจัดทำ</small></div>';
     }
-    return '<div class="media-box"><span class="ico">'+ico+'</span><b>'+label+'</b><small>อยู่ระหว่างจัดทำ</small></div>';
+    var img=imageSrc(u);
+    return '<a class="media-box'+(img?' has-img':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">'
+      +(img?'<img class="media-thumb" src="'+esc(img)+'" alt="'+esc(label)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="ico">'+ico+'</span>')
+      +'<b>'+label+'</b><small>'+esc(openLabel)+'</small></a>';
   }
+  var embed=videoEmbed(m.video);
   return '<div class="proc-media"><h4>สื่อประกอบ</h4><div class="media-row">'
     +box('🖼️','ภาพประกอบ',m.photo,'เปิดดูภาพ')
     +box('📊','อินโฟกราฟิก',m.info,'เปิดดูอินโฟกราฟิก')
     +box('▶️','วิดีโอ',m.video,'เปิดดูวิดีโอ')
-    +'</div></div>';
+    +'</div>'
+    +(embed?'<div class="video-wrap"><iframe src="'+esc(embed)+'" title="วิดีโอประกอบ" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>':'')
+    +'</div>';
 }
 function renderProcDetail(gk,pk){
-  var g=procFindGroup(gk),p=procFindItem(g,pk),d=document.getElementById('procDetail');
+  var g=procFindGroup(gk),p=g?procFindItem(g,pk):null,d=document.getElementById('procDetail');
   if(!p){renderProcList();return}
   var warn=PROC_WARN.concat(p.warn||[]);
   d.innerHTML='<button type="button" class="proc-back" id="procBack">← กลับไปรายการหัตถการ</button>'
-    +'<div class="proc-head"><span class="tag">'+g.name+'</span><h3>'+p.name+'</h3></div>'
+    +'<div class="proc-head"><span class="tag">'+esc(g.name)+'</span><h3>'+esc(p.name)+'</h3></div>'
     +'<div class="proc-cols">'
-    +'<div class="proc-sec"><h4>🧑‍⚕️ การเตรียมตัวก่อนผ่าตัด</h4><ul class="list-clean">'+p.pre.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'
-    +'<div class="proc-sec"><h4>🩹 การดูแลตนเองหลังผ่าตัด</h4><ul class="list-clean">'+p.post.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'
+    +'<div class="proc-sec"><h4>🧑‍⚕️ การเตรียมตัวก่อนผ่าตัด</h4><ul class="list-clean">'+p.pre.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'
+    +'<div class="proc-sec"><h4>🩹 การดูแลตนเองหลังผ่าตัด</h4><ul class="list-clean">'+p.post.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'
     +'</div>'
-    +'<div class="proc-sec proc-warn"><h4>⚠️ อาการที่ควรกลับมาพบแพทย์ทันที</h4><ul class="list-clean">'+warn.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'
+    +'<div class="proc-sec proc-warn"><h4>⚠️ อาการที่ควรกลับมาพบแพทย์ทันที</h4><ul class="list-clean">'+warn.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'
     +procMediaHtml(p)
-    +'<p class="note" style="margin-top:14px">เนื้อหานี้เป็นฉบับร่างเพื่อให้ทีมวิชาการตรวจทาน ควรปฏิบัติตามคำแนะนำของแพทย์และทีมรักษาเป็นหลัก</p>';
+    +'<p class="note" style="margin-top:14px">'+esc(fillSite(contentValue('knowledge.footNote')||'เนื้อหานี้เป็นฉบับร่างเพื่อให้ทีมวิชาการตรวจทาน ควรปฏิบัติตามคำแนะนำของแพทย์และทีมรักษาเป็นหลัก'))+'</p>';
   document.getElementById('procListWrap').hidden=true;
   d.hidden=false;
   document.getElementById('procBack').onclick=function(){renderProcList();scrollProc()};
   scrollProc();
 }
-function initProc(){
+function refreshProc(){
   var tabs=document.getElementById('procTabs');
-  if(!tabs)return;
+  var wrap=document.getElementById('procListWrap');
+  if(!tabs||!wrap)return;
+  if(!PROC_GROUPS.length){
+    tabs.innerHTML='';
+    wrap.innerHTML='<div class="proc-empty">ยังไม่มีข้อมูลหัตถการ</div>';
+    document.getElementById('procDetail').hidden=true;
+    return;
+  }
+  procGroupKey=procFindGroup(procGroupKey).key;
   tabs.innerHTML=procTabsHtml();
-  tabs.addEventListener('click',function(e){
-    var b=e.target.closest('.proc-tab');
-    if(!b)return;
-    procGroupKey=b.dataset.g;
-    tabs.innerHTML=procTabsHtml();
-    renderProcList();
-    scrollProc();
-  });
-  document.getElementById('procListWrap').addEventListener('click',function(e){
-    var b=e.target.closest('.proc-item');
-    if(!b)return;
-    renderProcDetail(b.dataset.g,b.dataset.p);
-  });
+  if(!procEventsBound){
+    tabs.addEventListener('click',function(e){
+      var b=e.target.closest('.proc-tab');
+      if(!b)return;
+      procGroupKey=b.dataset.g;
+      tabs.innerHTML=procTabsHtml();
+      renderProcList();
+      scrollProc();
+    });
+    wrap.addEventListener('click',function(e){
+      var b=e.target.closest('.proc-item');
+      if(!b)return;
+      renderProcDetail(b.dataset.g,b.dataset.p);
+    });
+    procEventsBound=true;
+  }
   renderProcList();
 }
+function initProc(){refreshProc()}
 initProc();
 
 
-// ลิงก์ระบบบุคลากร
-each('.staffLink',function(a){a.href=SITE.staffUrl});
-
-// ลิงก์ติดต่อ
-var tl=$('#telLink');tl.textContent=SITE.phone;tl.href='tel:'+SITE.tel;
-$('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SITE.hospital+' '+SITE.address);
-
-// ลิงก์ระบบรายงาน (ปุ่มบนเว็บสาธารณะพาไปโหมดรายงานเท่านั้น)
+// ---------- ลิงก์ระบบ/ข้อมูลติดต่อ ----------
+function linkSystem(){
+  each('.staffLink',function(a){a.href=SITE.staffUrl||'#'});
+  var tl=$('#telLink');
+  if(tl){tl.textContent=SITE.phone||'';tl.href='tel:'+(SITE.tel||'')}
+  var ml=$('#mapLink');
+  if(ml)ml.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((SITE.hospital||'')+' '+(SITE.address||''));
+  each('.reportLink',function(a){a.href=reportModeUrl('report')});
+}
 function reportModeUrl(mode){
   var u=SITE.reportUrl;
   if(!u)return '#';
   return u+(u.indexOf('?')<0?'?':'&')+'mode='+encodeURIComponent(mode);
 }
-each('.reportLink',function(a){a.href=reportModeUrl('report')});
+
+// ---------- โหลดข้อมูลจาก Google Sheet (Content API) ----------
+function applyContent(d){
+  if(!d||d.ok===false){
+    console.warn('Content API:',(d&&d.error)||'โหลดข้อมูลไม่สำเร็จ');
+    return;
+  }
+  // ค่าทั่วไปของเว็บ: ช่องไหนว่างจะใช้ค่าเดิมในไฟล์นี้
+  if(d.site){
+    Object.keys(d.site).forEach(function(k){
+      var v=String(d.site[k]==null?'':d.site[k]).trim();
+      if(v)SITE[k]=v;
+    });
+  }
+  // ข้อความหน้าเว็บ: ถ้ามี key ในชีต (แม้เว้นว่าง) จะใช้ค่านั้น
+  if(d.content){
+    Object.keys(d.content).forEach(function(k){
+      CONTENT[k]=String(d.content[k]==null?'':d.content[k]);
+    });
+  }
+  var avail=d.available||{};
+  // ข่าว
+  if(Array.isArray(d.news)&&avail.news!==false){
+    NEWS=d.news.map(function(n){
+      return {
+        date:n.date||'',title:n.title||'',text:n.text||'',
+        image:n.image||'',link:n.link||''
+      };
+    });
+  }
+  // หมวดหัตถการ + รายการหัตถการ
+  if(Array.isArray(d.groups)&&avail.groups!==false){
+    var procs=Array.isArray(d.procedures)?d.procedures:[];
+    PROC_GROUPS=d.groups.map(function(g){
+      return {
+        key:g.key,name:g.name,
+        items:procs.filter(function(p){return p.group===g.key}).map(function(p){
+          return {
+            key:p.key,name:p.name,
+            pre:p.pre||[],post:p.post||[],warn:p.warn||[],
+            media:{photo:p.photo||'',info:p.info||'',video:p.video||''}
+          };
+        })
+      };
+    });
+  }
+  applySite();
+}
+
+function loadContent(){
+  if(!CONTENT_API_URL)return;
+  var cb='__orContent_'+Date.now()+'_'+Math.floor(Math.random()*1e6);
+  var script=document.createElement('script');
+  var timer=null, finished=false;
+  function cleanup(){
+    if(timer){clearTimeout(timer);timer=null}
+    try{delete window[cb]}catch(err){window[cb]=null}
+    if(script&&script.parentNode)script.parentNode.removeChild(script);
+  }
+  window[cb]=function(data){
+    if(finished)return;
+    finished=true;cleanup();applyContent(data);
+  };
+  script.onerror=function(){
+    if(finished)return;
+    finished=true;cleanup();
+    console.warn('โหลดข้อมูลหลังบ้านไม่สำเร็จ — ใช้ข้อมูลสำรองใน index.html');
+  };
+  timer=setTimeout(function(){
+    if(finished)return;
+    finished=true;cleanup();
+    console.warn('โหลดข้อมูลหลังบ้านช้าเกินไป — ใช้ข้อมูลสำรองใน index.html');
+  },15000);
+  script.src=CONTENT_API_URL+(CONTENT_API_URL.indexOf('?')<0?'?':'&')
+    +'callback='+encodeURIComponent(cb)+'&_='+Date.now();
+  document.head.appendChild(script);
+}
 
 // หน้าเปิด
 function enterSite(){
@@ -795,6 +1019,8 @@ document.addEventListener('keydown',function(e){
 });
 
 go('home');
+applySite();
+loadContent();
 </script>
 </body>
 </html>

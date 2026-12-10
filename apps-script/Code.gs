@@ -36,8 +36,9 @@ var CONFIG = {
   // หมายเหตุ: ต้องมี ALLOWED_DOMAIN, ALLOWED_EMAILS หรือ ALLOWED_SHEET_ID อย่างน้อย 1 อย่าง
   // ไม่อย่างนั้นจะยังไม่มีใครเปิดดูเอกสารได้
   ALLOWED_EMAILS: [
-    // เผื่อไว้เป็นทางสำรอง: ผู้ดูแลยังเข้าได้แม้ชีตมีปัญหา
-    'orlomkao@gmail.com'
+    // ผู้ดูแลระบบ (เข้าได้เสมอแม้ชีตมีปัญหา)
+    'orlomkao@gmail.com',
+    'junkuat.work@gmail.com'
   ],
 
   // ✅ ใส่แล้ว: Google Sheet ที่เก็บรายชื่อผู้มีสิทธิ์
@@ -246,6 +247,13 @@ function testFolder() {
 function whoAmI() {
   Logger.log(Session.getActiveUser().getEmail());
   Logger.log('allowed = %s', isAllowed_(getEmail_()));
+}
+
+/** ทดสอบสิทธิ์ของอีเมลหนึ่งราย — แก้ค่าด้านล่างแล้วกด Run */
+function testAccess() {
+  var email = 'f.kittima@gmail.com';
+  Logger.log('ทดสอบ: %s → allowed = %s', email, isAllowed_(email));
+  Logger.log('อีเมลที่อ่านได้จาก Sheet: %s', allowedFromSheet_().join(', ') || '(ว่าง)');
 }
 
 /** ตรวจรายชื่อที่อ่านได้จาก Sheet (เรียกจาก Editor แล้วดู Execution log) */

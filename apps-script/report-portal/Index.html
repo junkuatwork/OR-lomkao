@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th"><head><script src="//www.google.com/jsapi"></script>
+
+
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operative Room โรงพยาบาลสมเด็จพระยุพราชหล่มเก่า</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:'Sarabun',sans-serif;background:#eef2f7;overflow:hidden;color:#1d2939}
+button,input{font:inherit}button{cursor:pointer}
+.shell{display:flex;height:100%}
+aside{width:280px;flex:none;display:flex;flex-direction:column;color:#eafaf3;background:linear-gradient(180deg,#1f8a6f,#0f5a48);box-shadow:2px 0 12px rgba(0,0,0,.2);transition:width .2s;overflow:hidden;z-index:2}
+.top{display:flex;align-items:center;gap:10px;padding:12px;min-height:62px}
+.t{flex:1;line-height:1.2;font-weight:700;font-size:24px}.t small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
+.ic{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;width:38px;height:38px;font-size:18px;flex:none}
+.ic:hover{background:rgba(255,255,255,.26)}
+nav{flex:1;padding:2px 8px;overflow-y:auto}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:18px;font-weight:700;letter-spacing:.2px;padding:16px 8px 6px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:5px;flex-wrap:wrap}
+.gh .who{font-weight:400;font-size:13px;opacity:.9}
+.gh button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;padding:1px 8px;font-size:12px}
+nav .sub{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;border-left:4px solid transparent;background:none;color:inherit;padding:9px 10px;margin-bottom:3px;border-radius:10px;line-height:1.25}
+nav .sub:hover{background:rgba(255,255,255,.1)}
+nav .sub.on{background:#fff;color:#0f5a48;border-left-color:#34d399;font-weight:700}
+nav .e{font-size:20px;width:26px;text-align:center;flex:none}
+.foot{padding:8px 12px 12px}
+.min aside{width:66px}.min .t,.min nav .l,.min .gh .who,.min .gh span.n{display:none}.min .top{justify-content:center}.min .gh{justify-content:center;padding:8px 0 2px}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;position:relative}
+#topbar{display:none;align-items:center;justify-content:flex-end;gap:14px;padding:8px 18px;background:#fff;border-bottom:1px solid #d7e5de;color:#176b55;font-size:16px}
+#topbar .btn{padding:5px 14px;font-size:14px}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+iframe.on{display:block}
+.panel{position:absolute;inset:0;display:none;overflow:auto;padding:24px;background:#eef2f7}
+.panel.on{display:block}
+.box{background:#fff;border:1px solid #e4e7ec;border-radius:16px;padding:24px;max-width:400px;margin:5vh auto 0;box-shadow:0 6px 20px rgba(16,24,40,.08)}
+.box.w{max-width:640px}
+.box h2{margin:0 0 4px;font-size:20px;color:#176b55}.box p{margin:0 0 14px;color:#667085;font-size:14px}
+.box label{display:block;font-size:14px;color:#667085;margin:10px 0 3px}
+.box input{width:100%;padding:9px 11px;border:1px solid #d0d5dd;border-radius:10px}
+.box input:focus{outline:none;border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.box select{width:100%;padding:9px 11px;border:1px solid #d0d5dd;border-radius:10px;background:#fff}
+.box select:focus{outline:none;border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.pw{display:flex;gap:6px}.pw button{white-space:nowrap}
+.btn{background:#1f8a6f;color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:600}
+.btn:hover{background:#176b55}.btn.alt{background:#eef2f6;color:#344054}.btn.red{background:#dc2626}
+.err{color:#dc2626;font-size:14px;min-height:20px;margin-top:10px}
+.hint{font-size:14px;color:#176b55;margin-top:10px;word-break:break-all}
+table{width:100%;border-collapse:collapse;margin-top:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #e4e7ec}th{color:#667085;font-weight:500;font-size:14px}td.r{text-align:right}
+#msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:#475467;line-height:1.7}#msg.on{display:flex}
+@media(max-width:760px){
+ .shell{flex-direction:column}aside,.min aside{width:100%;flex-direction:row;align-items:center}
+ .t,.foot,#tg,.gh .who{display:none!important}.top{padding:6px;min-height:0}
+ nav,.min nav{display:flex;gap:2px;padding:4px 6px;overflow-x:auto;overflow-y:hidden;align-items:center}
+ .gh{border:0;margin:0 2px 0 8px;padding:0;font-size:13px;opacity:.85}
+ nav .sub{width:auto;margin:0;border-left:0;border-bottom:3px solid transparent;padding:8px 10px;white-space:nowrap}nav .sub.on{border-bottom-color:#34d399}
+ .min nav .l{display:inline}
+}
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside>
+    <div class="top"><button class="ic" id="tg" title="ย่อ/ขยายเมนู">☰</button><div class="t">Operative Room<small>โรงพยาบาลสมเด็จพระยุพราชหล่มเก่า</small></div></div>
+    <nav id="nav"></nav>
+    <div class="foot"><button class="ic" id="rl" title="โหลดหน้านี้ใหม่">🔄</button></div>
+  </aside>
+  <main>
+    <div id="topbar" style="display: none;"><span>👤 <b id="tn"></b></span><button class="btn alt" id="cp2" style="display: none;">🔑 เปลี่ยนรหัสผ่าน</button><button class="btn red" id="lo2">ออกจากระบบ</button></div>
+    <div class="stage"><div id="frames"></div><div id="msg"></div>
+    <div class="panel" id="login"><div class="box">
+      <h2>🔒 เข้าสู่ระบบ</h2><p>สำหรับเจ้าหน้าที่ห้องผ่าตัด</p>
+      <label>ชื่อผู้ใช้</label><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <label>รหัสผ่าน</label><div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="btn alt" id="eye">แสดง</button></div>
+      <div class="err" id="le"></div>
+      <button class="btn" id="lg" style="width:100%;margin-top:6px">เข้าสู่ระบบ</button>
+      <button class="btn alt" id="lc" style="width:100%;margin-top:8px">เปลี่ยนรหัสผ่าน</button>
+    </div></div>
+    <div class="panel" id="chg"><div class="box">
+      <h2>🔑 เปลี่ยนรหัสผ่าน</h2><p>ตั้งรหัสผ่านใหม่ด้วยตัวเอง (อย่างน้อย 6 ตัวอักษร)</p>
+      <div id="cuw"><label>ชื่อผู้ใช้</label><input id="cu" autocapitalize="none" spellcheck="false"></div>
+      <label>รหัสผ่านเดิม</label><input id="co" type="password" autocomplete="current-password">
+      <label>รหัสผ่านใหม่</label><input id="c1" type="password" autocomplete="new-password">
+      <label>ยืนยันรหัสผ่านใหม่</label><input id="c2" type="password" autocomplete="new-password">
+      <div class="err" id="ce"></div>
+      <button class="btn" id="cg" style="width:100%;margin-top:6px">บันทึกรหัสผ่านใหม่</button>
+      <button class="btn alt" id="cb" style="width:100%;margin-top:8px">ยกเลิก</button>
+    </div></div>
+    <div class="panel" id="users"><div class="box w">
+      <h2>👤 จัดการผู้ใช้</h2><p>เพิ่มเจ้าหน้าที่ที่เข้าใช้งานระบบ (ถ้าชื่อผู้ใช้ซ้ำ จะเป็นการตั้งรหัสใหม่) เลือกสิทธิ์ “ผู้ดูแลระบบ” เพื่อให้บัญชีนั้นเพิ่ม/แก้ไขผู้ใช้ได้ด้วย</p>
+      <p style="margin-top:-6px">รายชื่อผู้ใช้เก็บอยู่ในระบบของ Portal (ไม่ใช่ Google Sheet) — กดปุ่มด้านล่างเพื่อสร้าง/เปิด <b>ชีตสรุป</b> สำหรับดูรายชื่อและสิทธิ์</p>
+      <label>ชื่อที่แสดง</label><input id="un"><label>ชื่อผู้ใช้ (a-z 0-9, 3–20 ตัว)</label><input id="uu" autocapitalize="none"><label>รหัสผ่าน (อย่างน้อย 6 ตัว)</label><input id="up" type="text" autocomplete="off"><label>สิทธิ์การใช้งาน</label><select id="ur"><option value="staff">เจ้าหน้าที่</option><option value="admin">ผู้ดูแลระบบ (admin)</option></select>
+      <div class="err" id="ue"></div><button class="btn" id="ua">บันทึกผู้ใช้</button>
+      <button class="btn alt" id="ush" style="width:100%;margin-top:8px">📄 เปิดชีตสรุปรายชื่อผู้ใช้</button>
+      <div class="hint" id="ushMsg"></div>
+      <div id="ul"></div>
+    </div></div>
+  </div></main>
+</div>
+<script>
+var GN={1:'รายงานผลการทำงาน',2:'ลงข้อมูลเจ้าหน้าที่',3:'ผู้ดูแลระบบ'};
+var ITEMS=[
+ {g:1,k:'dashor',e:'📊',t:'Dashboard OR',app:'pr',q:'?page=dashor'},
+ {g:1,k:'dashstaff',e:'👥',t:'Dashboard Hospital Staff',app:'pr',q:'?page=dashstaff'},
+ {g:1,k:'ops',e:'🏥',t:'Operations',app:'pr',q:'?page=report&tab=ops'},
+ {g:1,k:'anes',e:'💉',t:'Anesthesia',app:'pr',q:'?page=report&tab=anes'},
+ {g:1,k:'report',e:'📋',t:'Productivity&Staff',app:'pr',q:'?page=report'},
+ {g:1,k:'temp',e:'🌡️',t:'Temperature',app:'tp',q:'?page=report'},
+ {g:2,k:'entry',e:'✏️',t:'ลงข้อมูลเจ้าหน้าที่ / ยอดผู้ป่วย',app:'pr',q:'?page=entry'},
+ {g:2,k:'tp',e:'🌡️',t:'บันทึกอุณหภูมิ',app:'tp',q:''},
+ {g:2,k:'st',e:'📦',t:'Stock OR',app:'st',q:''},
+ {g:2,k:'ot',e:'💰',t:'เบิกค่าตอบแทนนอกเวลา',app:'ot',q:''},
+ {g:3,k:'users',e:'👤',t:'จัดการผู้ใช้',admin:true}
+];
+var INITIAL_PAGE='<?= initialPage ?>';
+var INITIAL_MODE='<?= initialMode ?>';
+var MODE=INITIAL_MODE||'all';
+if(['report','entry','all'].indexOf(MODE)<0)MODE='all';
+if(MODE==='entry')document.title='ลงข้อมูลเจ้าหน้าที่ — Operative Room';
+else if(MODE==='report')document.title='รายงานผลการทำงาน — Operative Room';
+var $=function(i){return document.getElementById(i)},U={},fr={},cur='',pending=INITIAL_PAGE,tok='',me=null,SIG={a:'',s:''},PUB={};
+try{tok=sessionStorage.getItem('ptk')||''}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function msg(e){return String((e&&e.message)||e).replace(/^Error:\s*/,'')}
+function run(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,no){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(no);r[fn].apply(r,a)})}
+function defaultPage(){return MODE==='entry'?'entry':'dashor'}
+function canSee(i){
+  if(i.admin&&!(me&&me.role==='admin'))return false;
+  if(MODE==='report')return i.g===1||!!i.admin;
+  if(MODE==='entry')return i.g===2||!!i.admin;
+  return true;
+}
+
+var stale={},AFFECTS={entry:['dashor','dashstaff','report','ops','anes'],tp:['temp']};
+function urlFor(it){
+  var q=it.q||'';
+  if(me){
+    if(it.g===2)q+=(q?'&':'?')+'who='+encodeURIComponent(me.name);
+    if(SIG.a)q+=(q?'&':'?')+'a='+encodeURIComponent(SIG.a)+'&s='+encodeURIComponent(SIG.s);
+  }
+  return U[it.app]+q;
+}
+function item(k){return ITEMS.filter(function(x){return x.k===k})[0]}
+function firstKeyOfGroup(g){
+  var it=ITEMS.filter(function(x){return x.g===g&&canSee(x)})[0];
+  return it?it.k:defaultPage();
+}
+function menu(){
+  var h='',g=0,list=ITEMS.filter(canSee);
+  list.forEach(function(i){
+    if(i.g!==g){
+      g=i.g;
+      var lk=!me;
+      h+='<div class="gh"'+(lk?' data-login="1" data-first="'+firstKeyOfGroup(g)+'" style="cursor:pointer"':'')+'><span class="n">'+GN[g]+(lk?' 🔒':'')+'</span></div>';
+    }
+    h+='<button class="sub'+(cur===i.k?' on':'')+'" data-k="'+i.k+'"><span class="e">'+i.e+'</span><span class="l">'+esc(i.t)+(!me?' 🔒':'')+'</span></button>';
+  });
+  $('nav').innerHTML=h;
+  $('topbar').style.display=me?'flex':'none';$('cp2').style.display=(me&&me.username!=='admin')?'':'none';$('tn').textContent=me?me.name:'';
+}
+function show(id){['login','users','chg','msg'].forEach(function(x){$(x).classList.toggle('on',x===id)})}
+function go(k){
+  var it=item(k);
+  if(!it||!canSee(it)){k=defaultPage();it=item(k)}
+  cur=k;menu();
+  Object.keys(fr).forEach(function(x){fr[x].classList.remove('on')});show('');
+  if(!me){pending=k;show('login');$('lu').focus();return}
+  if(k==='users'){show('users');loadUsers();return}
+  (AFFECTS[k]||[]).forEach(function(x){stale[x]=true});
+  var base=U[it.app]||'';
+  if(!/^https:\/\/script\.google\.com\//.test(base)){$('msg').innerHTML='<div>ยังไม่ได้ตั้งค่าลิงก์ของ <b>'+esc(it.t)+'</b><br>ให้วาง Web app URL ในตัวแปร URLS ของไฟล์ Code.gs แล้ว Deploy ใหม่</div>';show('msg');return}
+  if(!fr[k]){var f=document.createElement('iframe');f.title=it.t;f.allow='clipboard-write; fullscreen';f.src=urlFor(it);$('frames').appendChild(f);fr[k]=f}else if(stale[k]){fr[k].src=urlFor(it)}
+  stale[k]=false;
+  fr[k].classList.add('on');
+}
+$('nav').onclick=function(e){
+  var h=e.target.closest('[data-login]');
+  if(h){go(h.dataset.first||defaultPage());return}
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lo)return logout();
+  if(b.dataset.k)go(b.dataset.k);
+};
+$('tg').onclick=function(){$('shell').classList.toggle('min')};
+$('lo2').onclick=function(){logout()};
+$('rl').onclick=function(){var it=item(cur);if(fr[cur]&&it)fr[cur].src=urlFor(it)};
+$('eye').onclick=function(){var i=$('lp'),s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'ซ่อน':'แสดง'};
+function expired(e){if(/SESSION_EXPIRED/.test(msg(e))){logout('หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบใหม่');return true}return false}
+function logout(note){
+  if(tok)run('logout',tok).catch(function(){});
+  tok='';me=null;SIG={a:'',s:''};try{sessionStorage.removeItem('ptk')}catch(e){}
+  Object.keys(fr).forEach(function(k){if(fr[k]){fr[k].remove()}});fr={};
+  U={};for(var k in PUB)U[k]=PUB[k];
+  pending=defaultPage();go(defaultPage());
+  $('lu').value='';$('lp').value='';$('le').textContent=note||'';
+}
+function doLogin(){
+  $('le').textContent='กำลังตรวจสอบ...';
+  run('login',$('lu').value,$('lp').value).then(function(r){
+    tok=r.token;me={name:r.name,role:r.role,username:r.username};try{sessionStorage.setItem('ptk',tok)}catch(e){}
+    return run('getPrivate',tok)
+  }).then(function(c){
+    for(var k in c)U[k]=c[k];
+    return run('getSig',tok);
+  }).then(function(sg){
+    SIG=sg;$('lp').value='';$('le').textContent='';go(pending||defaultPage());
+  }).catch(function(e){me=null;tok='';$('le').textContent=msg(e)});
+}
+$('lg').onclick=doLogin;
+[$('lu'),$('lp')].forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()})});
+function roleSel(u){
+  return '<select data-u="'+esc(u.username)+'" style="width:auto;padding:4px 8px;border:1px solid #d0d5dd;border-radius:8px">'
+    +'<option value="staff"'+(u.role!=='admin'?' selected':'')+'>เจ้าหน้าที่</option>'
+    +'<option value="admin"'+(u.role==='admin'?' selected':'')+'>ผู้ดูแลระบบ</option></select>';
+}
+function loadUsers(){
+  run('listUsers',tok).then(function(l){
+    $('ul').innerHTML='<table><tr><th>ชื่อ</th><th>ชื่อผู้ใช้</th><th>สิทธิ์</th><th></th></tr>'+(l.map(function(u){return '<tr><td>'+esc(u.name)+'</td><td>'+esc(u.username)+'</td><td>'+roleSel(u)+'</td><td class="r"><button class="btn red" style="padding:3px 12px" data-d="'+esc(u.username)+'">ลบ</button></td></tr>'}).join('')||'<tr><td colspan="4" style="color:#667085">ยังไม่มีผู้ใช้เพิ่ม (admin ใช้ได้เสมอ)</td></tr>')+'</table>';
+  }).catch(function(e){if(!expired(e))$('ue').textContent=msg(e)});
+}
+$('ul').onchange=function(e){
+  var s=e.target.closest('select');if(!s)return;
+  run('setUserRole',tok,s.dataset.u,s.value).then(function(){loadUsers()})
+  .catch(function(err){if(!expired(err))$('ue').textContent=msg(err)});
+};
+$('ua').onclick=function(){
+  $('ue').textContent='';
+  run('saveUser',tok,{name:$('un').value,username:$('uu').value,password:$('up').value,role:$('ur').value}).then(function(){$('un').value=$('uu').value=$('up').value='';$('ur').value='staff';loadUsers()})
+  .catch(function(e){if(!expired(e))$('ue').textContent=msg(e)});
+};
+$('ul').onclick=function(e){
+  var b=e.target.closest('button');if(!b||!confirm('ลบผู้ใช้ '+b.dataset.d+' ?'))return;
+  run('deleteUser',tok,b.dataset.d).then(loadUsers).catch(function(e){if(!expired(e))$('ue').textContent=msg(e)});
+};
+$('ush').onclick=function(){
+  $('ue').textContent='';$('ushMsg').textContent='กำลังสร้าง/อัปเดตชีต...';
+  run('getUsersSheetUrl',tok).then(function(url){
+    $('ushMsg').innerHTML='เปิดชีต: <a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(url)+'</a>';
+    try{window.open(url,'_blank','noopener')}catch(e){}
+  }).catch(function(e){$('ushMsg').textContent='';if(!expired(e))$('ue').textContent=msg(e)});
+};
+function showChg(){
+  Object.keys(fr).forEach(function(x){fr[x].classList.remove('on')});
+  cur='';menu();
+  $('cuw').style.display=me?'none':'';$('cu').value=me?me.username:'';
+  ['co','c1','c2'].forEach(function(i){$(i).value=''});$('ce').textContent='';
+  show('chg');
+}
+$('cp2').onclick=showChg;$('lc').onclick=showChg;$('cb').onclick=function(){go(defaultPage())};
+$('cg').onclick=function(){
+  if($('c1').value!==$('c2').value){$('ce').textContent='รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน';return}
+  $('ce').textContent='กำลังบันทึก...';
+  run('changePassword',me?me.username:$('cu').value,$('co').value,$('c1').value).then(function(){
+    var was=!!me;go(defaultPage());
+    if(was)alert('เปลี่ยนรหัสผ่านเรียบร้อย');else $('le').textContent='เปลี่ยนรหัสผ่านแล้ว กรุณาเข้าสู่ระบบด้วยรหัสใหม่';
+  }).catch(function(e){$('ce').textContent=msg(e)});
+};
+menu();show('');
+run('getPublic').then(function(c){PUB=c;for(var k in c)U[k]=c[k]}).catch(function(){})
+.then(function(){return tok?run('whoami',tok).then(function(w){me=w;return run('getPrivate',tok)}).then(function(c){for(var k in c)U[k]=c[k];return run('getSig',tok)}).then(function(sg){SIG=sg}).catch(function(){tok='';me=null}):0})
+.then(function(){go(cur||INITIAL_PAGE)});
+</script>
+
+</body></html>

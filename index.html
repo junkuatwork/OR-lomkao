@@ -271,6 +271,14 @@ h3{font-size:1.08rem;font-weight:600;margin:1em 0 .45em}
 .home-video-chip:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .home-video .video-wrap{margin-top:0;border-radius:14px;border-color:#cfe4d8;box-shadow:var(--sh-sm)}
 .home-video-file{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#062a23;object-fit:contain}
+.home-video-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  aspect-ratio:16/9;border:1.5px dashed #aed8c4;border-radius:14px;text-align:center;padding:20px;
+  background:linear-gradient(135deg,#f7fdf9,#eaf7f0)}
+.home-video-placeholder .hv-play{width:62px;height:62px;border-radius:50%;background:#fff;color:var(--c1);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(12,79,61,.12);margin-bottom:3px}
+.home-video-placeholder .hv-play svg{width:28px;height:28px;fill:currentColor;stroke:none}
+.home-video-placeholder b{font-size:.98rem;color:var(--c2);font-weight:600}
+.home-video-placeholder small{font-size:.8rem;color:var(--mut)}
 .home-video-note{margin:9px 2px 0;font-size:.78rem;color:var(--mut);line-height:1.55}
 .home-video-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;
   border:1.5px dashed #aed8c4;border-radius:14px;background:#f7fdfa;color:var(--c2);text-align:center;padding:20px}
@@ -827,23 +835,34 @@ function homeVideoReady(){
   var w = document.getElementById('welcome');
   return !w || w.hidden || w.classList.contains('gone');
 }
+function homeVideoPlaceholder(){
+  return '<div class="home-video-placeholder" role="img" aria-label="วิดีโอแนะนำห้องผ่าตัด อยู่ระหว่างจัดทำ">'
+    + '<span class="hv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.2v9.6l8-4.8z"/></svg></span>'
+    + '<b>อยู่ระหว่างจัดทำวิดีโอประชาสัมพันธ์</b>'
+    + '<small>โปรดติดตามเร็ว ๆ นี้</small>'
+    + '</div>';
+}
 function renderHomeVideo(){
   var card = document.getElementById('homeVideoCard');
   var host = document.getElementById('homeVideo');
   if(!card || !host) return;
-  var url = homeVideoUrl();
-  if(!url){
-    card.hidden = true;
-    host.innerHTML = '';
-    homeVideoBuilt = '';
-    return;
-  }
-  // รอให้เข้าสู่เนื้อหาก่อน ค่อยเริ่มโหลด/เล่นวิดีโอ
+  // รอให้เข้าสู่เนื้อหาก่อน ค่อยแสดงกรอบ/เริ่มโหลดวิดีโอ
   if(!homeVideoReady()){
     card.hidden = true;
     return;
   }
   card.hidden = false;
+  var note = card.querySelector('.home-video-note');
+  var url = homeVideoUrl();
+  if(!url){
+    if(homeVideoBuilt !== '__placeholder__'){
+      host.innerHTML = homeVideoPlaceholder();
+      homeVideoBuilt = '__placeholder__';
+    }
+    if(note) note.hidden = true;
+    return;
+  }
+  if(note) note.hidden = false;
   if(homeVideoBuilt === url) return;
   homeVideoBuilt = url;
   host.innerHTML = homeVideoHtml(url);

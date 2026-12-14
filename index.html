@@ -788,7 +788,7 @@ function renderNews(){
     return;
   }
   host.innerHTML='<div class="news-grid">'+NEWS.map(function(n){
-    var img=safeUrl(n.image);
+    var img=imageSrc(n.image);
     var link=safeUrl(n.link);
     return '<article class="card news-card">'
       +(img?'<img class="news-img" src="'+esc(img)+'" alt="'+esc(n.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')
@@ -884,7 +884,7 @@ function updateStats(){
 function applySite(){
   each('[data-b]',function(e){e.textContent=SITE[e.dataset.b]||''});
   var logo=document.querySelector('.side-brand img');
-  if(logo&&SITE.logoUrl)logo.src=SITE.logoUrl;
+  if(logo&&SITE.logoUrl)logo.src=imageSrc(SITE.logoUrl)||SITE.logoUrl;
   document.title=(SITE.unit||'')+' '+(SITE.hospital||'');
   applyTexts();
   renderOrg();
@@ -906,7 +906,7 @@ function renderOrg(){
   var list=document.getElementById('orgList');
   var hasList=!!(list&&list.children.length);
   if(url&&link&&img){
-    img.src=url;link.href=url;link.hidden=false;
+    img.src=imageSrc(url)||url;link.href=url;link.hidden=false;
   }else if(link){
     link.hidden=true;
   }

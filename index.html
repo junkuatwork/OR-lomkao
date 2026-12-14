@@ -369,19 +369,30 @@ h3{font-size:1.08rem;font-weight:600;margin:1em 0 .45em}
 .proc-print svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
 .proc-cols{gap:14px}
-.proc-sec{border-radius:var(--r-md);padding:16px 18px;background:#fbfffc}
-.proc-sec h4{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:.98rem}
-.proc-sec h4 .s-ico{width:30px;height:30px;flex:0 0 auto;border-radius:9px;background:#e8f5ee;
+.proc-sec{border-radius:var(--r-md);padding:0;background:#fbfffc;overflow:hidden}
+.proc-sec-head{display:flex;align-items:center;gap:9px;width:100%;padding:14px 18px;background:none;
+  border:0;cursor:pointer;text-align:left;font-family:inherit;font-size:.98rem;font-weight:600;color:var(--c2);
+  transition:background .18s}
+.proc-sec-head:hover{background:#f2fbf6}
+.proc-sec-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.proc-sec-head .s-ico{width:30px;height:30px;flex:0 0 auto;border-radius:9px;background:#e8f5ee;
   display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;line-height:1}
-.proc-sec h4 .s-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;
+.proc-sec-head .s-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.proc-sec h4 em{margin-left:auto;font-style:normal;font-size:.72rem;font-weight:500;color:var(--mut)}
+.proc-sec-head em{margin-left:auto;font-style:normal;font-size:.72rem;font-weight:500;color:var(--mut)}
+.proc-sec-head .chev{display:inline-flex;flex:0 0 auto;color:#7fb59f;transition:transform .18s}
+.proc-sec-head .chev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.proc-sec.is-open .proc-sec-head .chev{transform:rotate(180deg)}
+.proc-sec-body{padding:0 18px 16px}
+.proc-sec-body ul{margin:0}
 .proc-sec.pre{border-top:3px solid #2fb894}
 .proc-sec.post{border-top:3px solid #5cb87a}
 .proc-sec.proc-warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-top:3px solid #e8a33d;margin-top:14px}
-.proc-sec.proc-warn h4{color:#9a5b1d}
-.proc-sec.proc-warn h4 .s-ico{background:#fde8cd}
-.proc-sec.proc-warn h4 em{color:#a9742f}
+.proc-sec.proc-warn .proc-sec-head{color:#9a5b1d}
+.proc-sec.proc-warn .proc-sec-head:hover{background:#fdf1e1}
+.proc-sec.proc-warn .proc-sec-head .s-ico{background:#fde8cd}
+.proc-sec.proc-warn .proc-sec-head em{color:#a9742f}
 .proc-sec.proc-warn li::marker{color:#d08a3a}
 .proc-media h4{font-size:.98rem}
 .media-box{border:1px solid #d7e8dd;background:#fbfffc;border-radius:var(--r-md);padding:16px 12px}
@@ -443,7 +454,9 @@ footer .f-brand>span,footer .f-meta span{opacity:.95}
   .proc-tabs{grid-template-columns:1fr}
   .proc-list{grid-template-columns:1fr}
   .proc-cols{grid-template-columns:1fr}
-  .proc-sec h4 em{display:none}
+  .proc-sec-head{padding:13px 14px}
+  .proc-sec-head em{display:none}
+  .proc-sec-body{padding:0 14px 14px}
   #procBrowser{scroll-margin-top:88px}
   footer .in{grid-template-columns:1fr;gap:10px}
   .to-top{right:14px;bottom:14px;width:40px;height:40px}
@@ -461,6 +474,9 @@ footer .f-brand>span,footer .f-meta span{opacity:.95}
   .proc-head{background:#fff}
   .proc-cols{grid-template-columns:1fr 1fr}
   .proc-sec,.proc-head{break-inside:avoid}
+  .proc-sec{overflow:visible}
+  .proc-sec-head .chev{display:none}
+  .proc-sec-body{display:block!important}
 }
 </style>
 </head>
@@ -1270,7 +1286,6 @@ function procMediaHtml(p){
   var embed=videoEmbed(m.video);
   return '<div class="proc-media"><h4>สื่อประกอบ</h4><div class="media-row">'
     +box(ICONS.image,'ภาพประกอบ',m.photo,'เปิดดูภาพ')
-    +box(ICONS.chart,'อินโฟกราฟิก',m.info,'เปิดดูอินโฟกราฟิก')
     +box(ICONS.play,'วิดีโอ',m.video,'เปิดดูวิดีโอ')
     +'</div>'
     +(embed?'<div class="video-wrap"><iframe src="'+esc(embed)+'" title="วิดีโอประกอบ" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>':'')
@@ -1281,9 +1296,15 @@ function renderProcDetail(gk,pk){
   if(!p){renderProcList();return}
   var warn=PROC_WARN.concat(p.warn||[]);
   function sec(cls,ico,title,items){
+    var id='psec-'+cls;
     return '<div class="proc-sec '+cls+'">'
-      +'<h4><span class="s-ico" aria-hidden="true">'+ico+'</span><span>'+title+'</span><em>'+items.length+' ข้อ</em></h4>'
-      +'<ul class="list-clean">'+items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+      +'<button type="button" class="proc-sec-head" aria-expanded="false" aria-controls="'+id+'">'
+      +'<span class="s-ico" aria-hidden="true">'+ico+'</span><span>'+title+'</span>'
+      +'<em>'+items.length+' ข้อ</em>'
+      +'<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>'
+      +'</button>'
+      +'<div class="proc-sec-body" id="'+id+'" hidden><ul class="list-clean">'+items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'
+      +'</div>';
   }
   var foot=fillSite(contentValue('knowledge.footNote')||'เนื้อหานี้เป็นฉบับร่างเพื่อให้ทีมวิชาการตรวจทาน ควรปฏิบัติตามคำแนะนำของแพทย์และทีมรักษาเป็นหลัก');
   d.innerHTML='<div class="proc-crumb"><span>ศูนย์ความรู้</span><i>›</i><span>'+esc(g.name)+'</span><i>›</i><b>'+esc(p.name)+'</b></div>'
@@ -1303,6 +1324,16 @@ function renderProcDetail(gk,pk){
   document.getElementById('procListWrap').hidden=true;
   d.hidden=false;
   document.getElementById('procBack').onclick=function(){renderProcList();scrollProc()};
+  Array.prototype.forEach.call(d.querySelectorAll('.proc-sec-head'),function(btn){
+    btn.onclick=function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      var body=document.getElementById(btn.getAttribute('aria-controls'));
+      if(body)body.hidden=open;
+      var sb=btn.parentNode;
+      if(sb&&sb.classList)sb.classList.toggle('is-open',!open);
+    };
+  });
   var pb=document.getElementById('procPrint');
   if(pb)pb.onclick=function(){window.print()};
   scrollProc();

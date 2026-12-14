@@ -403,6 +403,25 @@ h3{font-size:1.08rem;font-weight:600;margin:1em 0 .45em}
 .media-box small{font-size:.76rem;color:var(--mut)}
 .media-box.has-img{background:#fff}
 .media-box .media-thumb{height:130px}
+.proc-media .media-box.has-img .media-thumb{height:clamp(160px,20vw,240px)}
+.proc-media .media-box[data-lightbox] .media-thumb{cursor:zoom-in}
+
+/* --- ดูภาพขนาดใหญ่ (lightbox) --- */
+.lightbox{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  padding:24px;background:rgba(4,32,26,.92)}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;object-fit:contain;
+  border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#0a2a22}
+.lb-close{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;
+  font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-close:hover{background:rgba(255,255,255,.24)}
+body.lb-open{overflow:hidden}
+@media (max-width:600px){
+  .lightbox{padding:8px}
+  .lightbox img{max-width:100%;max-height:86vh;border-radius:0}
+  .lb-close{top:10px;right:10px;width:38px;height:38px}
+}
 .video-wrap{border-radius:var(--r-md)}
 
 /* --- หน้าเอกสาร/รายงาน/ติดต่อ --- */
@@ -709,6 +728,11 @@ footer .f-brand>span,footer .f-meta span{opacity:.95}
 </div>
 
 <button class="to-top" id="toTop" type="button" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่">
+  <button class="lb-close" id="lightboxClose" type="button" aria-label="ปิด">×</button>
+  <img id="lightboxImg" alt="">
+</div>
 
 <script>
 // ===== เชื่อมต่อหลังบ้าน Google Sheet (ไม่บังคับ) =====
@@ -1260,6 +1284,14 @@ function imageSrc(u){
   if(/\.(png|jpe?g|gif|webp|avif|svg)(\?|#|$)/i.test(s))return s;
   return '';
 }
+function imageFullSrc(u){
+  var s=safeUrl(u);
+  if(!s)return '';
+  var id=driveId(s);
+  if(id)return 'https://drive.google.com/thumbnail?id='+id+'&sz=w2400';
+  if(/\.(png|jpe?g|gif|webp|avif|svg)(\?|#|$)/i.test(s))return s;
+  return '';
+}
 function videoEmbed(u){
   var s=safeUrl(u);
   if(!s)return '';
@@ -1273,23 +1305,32 @@ function videoEmbed(u){
 }
 function procMediaHtml(p){
   var m=p.media||{};
-  function box(ico,label,url,openLabel){
+  function box(ico,label,url,openLabel,enlarge){
     var u=safeUrl(url);
     if(!u){
       return '<div class="media-box"><span class="ico">'+ico+'</span><b>'+label+'</b><small>อยู่ระหว่างจัดทำ</small></div>';
     }
     var img=imageSrc(u);
-    return '<a class="media-box'+(img?' has-img':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">'
+    var full=imageFullSrc(u)||img;
+    var canLb=!!(enlarge&&img);
+    return '<a class="media-box'+(img?' has-img':'')+'" href="'+esc(canLb?full:u)+'"'
+      +(canLb?' data-lightbox="1" data-full="'+esc(full)+'" data-alt="'+esc(label)+'"':'')
+      +' target="_blank" rel="noopener">'
       +(img?'<img class="media-thumb" src="'+esc(img)+'" alt="'+esc(label)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="ico">'+ico+'</span>')
-      +'<b>'+label+'</b><small>'+esc(openLabel)+'</small></a>';
+      +'<b>'+label+'</b><small>'+esc(canLb?'คลิกเพื่อดูภาพขนาดใหญ่':openLabel)+'</small></a>';
   }
   var embed=videoEmbed(m.video);
-  return '<div class="proc-media"><h4>สื่อประกอบ</h4><div class="media-row">'
-    +box(ICONS.image,'ภาพประกอบ',m.photo,'เปิดดูภาพ')
+  var parts = '<div class="proc-media"><h4>สื่อประกอบ</h4><div class="media-row">'
+    +box(ICONS.image,'ภาพประกอบ',m.photo,'เปิดดูภาพ',true)
     +box(ICONS.play,'วิดีโอ',m.video,'เปิดดูวิดีโอ')
-    +'</div>'
-    +(embed?'<div class="video-wrap"><iframe src="'+esc(embed)+'" title="วิดีโอประกอบ" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>':'')
     +'</div>';
+  if(embed){
+    parts += '<div class="video-wrap"><iframe src="'+esc(embed)+'" title="วิดีโอประกอบ" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+  }else if(safeUrl(m.video)){
+    parts += '<p class="note" style="margin-top:8px"><a href="'+esc(safeUrl(m.video))+'" target="_blank" rel="noopener">เปิดดูวิดีโอ</a></p>';
+  }
+  parts += '</div>';
+  return parts;
 }
 function renderProcDetail(gk,pk){
   var g=procFindGroup(gk),p=g?procFindItem(g,pk):null,d=document.getElementById('procDetail');
@@ -1492,6 +1533,39 @@ if(toTopBtn){
   },{passive:true});
   toTopBtn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
 }
+
+// ดูภาพขนาดใหญ่ (lightbox)
+var lbBox=$('#lightbox'),lbImg=$('#lightboxImg'),lbClose=$('#lightboxClose'),lbLastFocus=null;
+function openLightbox(src,alt,trigger){
+  if(!lbBox||!lbImg||!src)return;
+  lbLastFocus=trigger||document.activeElement;
+  lbImg.src=src;
+  lbImg.alt=alt||'';
+  lbBox.hidden=false;
+  document.body.classList.add('lb-open');
+  if(lbClose)lbClose.focus();
+}
+function closeLightbox(){
+  if(!lbBox||lbBox.hidden)return;
+  lbBox.hidden=true;
+  lbImg.removeAttribute('src');
+  document.body.classList.remove('lb-open');
+  if(lbLastFocus&&lbLastFocus.focus)lbLastFocus.focus();
+}
+if(lbBox){
+  lbBox.addEventListener('click',function(e){
+    if(e.target===lbBox||(e.target.closest&&e.target.closest('.lb-close')))closeLightbox();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!lbBox.hidden)closeLightbox();
+  });
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('[data-lightbox]'):null;
+  if(!a)return;
+  e.preventDefault();
+  openLightbox(a.getAttribute('data-full')||a.getAttribute('href'),a.getAttribute('data-alt')||'',a);
+});
 
 // หน้าเปิด
 function enterSite(){

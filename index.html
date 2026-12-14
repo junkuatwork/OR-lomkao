@@ -1292,17 +1292,6 @@ function imageFullSrc(u){
   if(/\.(png|jpe?g|gif|webp|avif|svg)(\?|#|$)/i.test(s))return s;
   return '';
 }
-function videoEmbed(u){
-  var s=safeUrl(u);
-  if(!s)return '';
-  var yt=s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  if(yt)return 'https://www.youtube.com/embed/'+yt[1]+'?rel=0';
-  if(/drive\.google\.com/.test(s)){
-    var id=driveId(s);
-    if(id)return 'https://drive.google.com/file/d/'+id+'/preview';
-  }
-  return '';
-}
 function procMediaHtml(p){
   var m=p.media||{};
   function box(ico,label,url,openLabel,enlarge){
@@ -1319,18 +1308,10 @@ function procMediaHtml(p){
       +(img?'<img class="media-thumb" src="'+esc(img)+'" alt="'+esc(label)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="ico">'+ico+'</span>')
       +'<b>'+label+'</b><small>'+esc(canLb?'คลิกเพื่อดูภาพขนาดใหญ่':openLabel)+'</small></a>';
   }
-  var embed=videoEmbed(m.video);
-  var parts = '<div class="proc-media"><h4>สื่อประกอบ</h4><div class="media-row">'
+  return '<div class="proc-media"><h4>สื่อประกอบ</h4><div class="media-row">'
     +box(ICONS.image,'ภาพประกอบ',m.photo,'เปิดดูภาพ',true)
     +box(ICONS.play,'วิดีโอ',m.video,'เปิดดูวิดีโอ')
-    +'</div>';
-  if(embed){
-    parts += '<div class="video-wrap"><iframe src="'+esc(embed)+'" title="วิดีโอประกอบ" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
-  }else if(safeUrl(m.video)){
-    parts += '<p class="note" style="margin-top:8px"><a href="'+esc(safeUrl(m.video))+'" target="_blank" rel="noopener">เปิดดูวิดีโอ</a></p>';
-  }
-  parts += '</div>';
-  return parts;
+    +'</div></div>';
 }
 function renderProcDetail(gk,pk){
   var g=procFindGroup(gk),p=g?procFindItem(g,pk):null,d=document.getElementById('procDetail');
